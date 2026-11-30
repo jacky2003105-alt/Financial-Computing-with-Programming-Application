@@ -36,34 +36,34 @@
 <li>函數由四個部分組成：<strong>回傳<span class="gl" tabindex="0" role="button" data-g="型態">型態</span></strong>（<code>double</code>）、<strong>函數名稱</strong>（<code>future_value</code>）、<strong>形式參數列表</strong>（<code>double pv, double rate, int years</code>）、<strong>函數體</strong>（大括號）。</li>
 <li><code>return 值;</code> 結束函數，並把值交回給呼叫的地方。</li>
 <li><strong>呼叫</strong>：<code>函數名稱(實際參數, ...)</code>。小括號 <code>()</code> 就是「呼叫<span class="gl" tabindex="0" role="button" data-g="運算子">運算子</span>」。</li>
-<li>呼叫時發生兩件事：(1) 用<strong>實際參數</strong>（實參）<strong><span class="gl" tabindex="0" role="button" data-g="初始化">初始化</span></strong>對應的<strong>形式參數</strong>（形參）——第一個實參初始化第一個形參，依序對應；(2) 控制權轉移到函數裡，main 暫停，直到函數 <code>return</code> 才回到 main 繼續。</li>
+<li>呼叫時發生兩件事：(1) 用<strong>實際引數</strong>（argument，簡稱引數）<strong><span class="gl" tabindex="0" role="button" data-g="初始化">初始化</span></strong>對應的<strong>形式參數</strong>（parameter，簡稱參數）——第一個引數初始化第一個參數，依序對應；(2) 控制權轉移到函數裡，main 暫停，直到函數 <code>return</code> 才回到 main 繼續。</li>
 </ul>
-<h3 id="s5-1-2">形參與實參的規則</h3>
+<h3 id="s5-1-2">參數與引數的規則</h3>
 <div class="code"><button class="copy" type="button" aria-label="複製程式碼">複製</button><span class="lang">C++</span><pre><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;cmath&gt;</span>
 
 <span class="kt">double</span><span class="w"> </span><span class="nf">future_value</span><span class="p">(</span><span class="kt">double</span><span class="w"> </span><span class="n">pv</span><span class="p">,</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">rate</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">years</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">pv</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">pow</span><span class="p">(</span><span class="mi">1</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">rate</span><span class="p">,</span><span class="w"> </span><span class="n">years</span><span class="p">);</span>
 <span class="p">}</span>
 
-<span class="kt">int</span><span class="w"> </span><span class="nf">f4</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">v1</span><span class="p">,</span><span class="w"> </span><span class="n">v2</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">v1</span><span class="p">;</span><span class="w"> </span><span class="p">}</span><span class="w">     </span><span class="c1">// 錯誤：每個形參都要寫型態</span>
+<span class="kt">int</span><span class="w"> </span><span class="nf">f4</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">v1</span><span class="p">,</span><span class="w"> </span><span class="n">v2</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">v1</span><span class="p">;</span><span class="w"> </span><span class="p">}</span><span class="w">     </span><span class="c1">// 錯誤：每個參數都要寫型態</span>
 
 <span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="n">future_value</span><span class="p">(</span><span class="mi">10000</span><span class="p">,</span><span class="w"> </span><span class="mf">0.05</span><span class="p">);</span><span class="w">          </span><span class="c1">// 錯誤：實參個數不足</span>
+<span class="w">    </span><span class="n">future_value</span><span class="p">(</span><span class="mi">10000</span><span class="p">,</span><span class="w"> </span><span class="mf">0.05</span><span class="p">);</span><span class="w">          </span><span class="c1">// 錯誤：引數個數不足</span>
 <span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
 <span class="p">}</span>
 </code></pre></div>
 <pre class="out err" data-title="編譯錯誤訊息"><code>main.cpp:7:16: error: ‘v2’ has not been declared
-    7 | int f4(int v1, v2) { return v1; }     // 錯誤：每個形參都要寫型態
+    7 | int f4(int v1, v2) { return v1; }     // 錯誤：每個參數都要寫型態
       |                ^~
 main.cpp:10:17: error: too few arguments to function ‘double future_value(double, double, int)’
-   10 |     future_value(10000, 0.05);          // 錯誤：實參個數不足
+   10 |     future_value(10000, 0.05);          // 錯誤：引數個數不足
       |     ~~~~~~~~~~~~^~~~~~~~~~~~~
 main.cpp:3:8: note: declared here
     3 | double future_value(double pv, double rate, int years) {
       |        ^~~~~~~~~~~~</code></pre>
 <ul>
-<li>實參的<strong>個數</strong>要和形參一致，<strong>型態</strong>要能轉換成形參的型態（<code>fact(3.14)</code> 會把 3.14 轉成 int 3）。</li>
-<li>每個形參都要寫型態，名字不能重複；沒有參數就寫 <code>()</code>（或 <code>(void)</code>）。</li>
+<li>引數的<strong>個數</strong>要和參數一致，<strong>型態</strong>要能轉換成參數的型態（<code>fact(3.14)</code> 會把 3.14 轉成 int 3）。</li>
+<li>每個參數都要寫型態，名字不能重複；沒有參數就寫 <code>()</code>（或 <code>(void)</code>）。</li>
 <li>C++ <strong>不能在函數裡面定義函數</strong>（函數不能巢狀）。</li>
 <li><code>main</code> 是程式的入口，由系統呼叫；其他函數可以互相呼叫，但不能呼叫 main。</li>
 </ul>
@@ -117,7 +117,7 @@ main.cpp:3:8: note: declared here
 </code></pre></div>
 <pre class="out" data-title="執行結果"><code>年金現值 = 7721.73</code></pre>
 <ul>
-<li><strong>宣告</strong>告訴<span class="gl" tabindex="0" role="button" data-g="編譯器">編譯器</span>三件事：函數名稱、形參型態、回傳型態（老師說的「函數三要素」，也就是函數的<strong>介面</strong>）。有了宣告，編譯器就能檢查呼叫寫得對不對，不需要知道函數裡面怎麼做。</li>
+<li><strong>宣告</strong>告訴<span class="gl" tabindex="0" role="button" data-g="編譯器">編譯器</span>三件事：函數名稱、參數型態、回傳型態（老師說的「函數三要素」，也就是函數的<strong>介面</strong>）。有了宣告，編譯器就能檢查呼叫寫得對不對，不需要知道函數裡面怎麼做。</li>
 <li><strong>定義</strong>才包含真正的實作。</li>
 <li>這就是<a class="xref" href="ch01.html">第 1 章</a>多檔案專案的做法：<strong>宣告放在 <code>.h</code> <span class="gl" tabindex="0" role="button" data-g="標頭檔">標頭檔</span>，定義放在 <code>.cpp</code></strong>，要用的檔案 <code>#include</code> 標頭檔。</li>
 </ul>
@@ -133,7 +133,7 @@ main.cpp:3:8: note: declared here
 </code></pre></div>
 <pre class="out err" data-title="編譯錯誤訊息"><code>main.cpp:4:18: error: ‘square’ was not declared in this scope
     4 |     std::cout &lt;&lt; square(3.0) &lt;&lt; &quot;\n&quot;;    // 錯誤：此時編譯器還不認識 square
-      |                  ^~~~~~</code></pre><section class="cc" id="cc-s5-1"><h3 class="cc-h">Concept Check：5.1 函數基礎</h3><p class="cc-note">自編練習題（選擇、填空、預測輸出、找錯、寫程式），不是老師出的題目。寫程式題的參考答案都實際編譯執行過。</p><article class="q" id="q-s5-1-1" data-key="D" data-label="5.1 函數基礎 Q1"><div class="q-meta"><h4><a href="#q-s5-1-1">Q1</a></h4><span class="q-kind">選擇｜易</span><span class="q-title">函數組成</span></div><div class="q-text"><p><code>double npv(double rate, const std::vector&lt;double&gt; &amp;cf)</code> 中，<code>double</code>（最前面）代表什麼？</p></div><ol class="opts"><li data-k="A"><b>(A)</b><span>第一個參數的型態</span></li><li data-k="B"><b>(B)</b><span>函數體內所有變數的型態</span></li><li data-k="C"><b>(C)</b><span>函數名稱的一部分</span></li><li data-k="D"><b>(D)</b><span>函數回傳值的型態</span></li></ol><button class="toggle" type="button" aria-expanded="false">顯示解答</button><div class="sol" hidden><div class="ans"><strong>答案 (D)</strong><p>函數回傳值的型態</p></div><div class="why"><p class="sh">解析</p><p>寫在函數名稱前面的是回傳型態；括號裡的是形式參數列表。</p></div></div></article><article class="q" id="q-s5-1-2" data-key="D" data-label="5.1 函數基礎 Q2"><div class="q-meta"><h4><a href="#q-s5-1-2">Q2</a></h4><span class="q-kind">選擇｜中</span><span class="q-title">宣告與定義</span></div><div class="q-text"><p>關於函數宣告（原型），下列何者正確？</p></div><ol class="opts"><li data-k="A"><b>(A)</b><span>宣告必須包含完整的函數體</span></li><li data-k="B"><b>(B)</b><span>同一個函數有了定義，就不能再寫宣告</span></li><li data-k="C"><b>(C)</b><span>宣告與定義一定要寫在同一個 .cpp 檔案</span></li><li data-k="D"><b>(D)</b><span>宣告以分號結尾，描述名稱、形參與回傳型態</span></li></ol><button class="toggle" type="button" aria-expanded="false">顯示解答</button><div class="sol" hidden><div class="ans"><strong>答案 (D)</strong><p>宣告以分號結尾，描述名稱、形參與回傳型態</p></div><div class="why"><p class="sh">解析</p><p>宣告只描述介面，以分號結尾，通常放在標頭檔；定義才有函數體，可以放在另一個 .cpp。</p></div></div></article><article class="q" id="q-s5-1-3" data-label="5.1 函數基礎 Q3"><div class="q-meta"><h4><a href="#q-s5-1-3">Q3</a></h4><span class="q-kind">寫程式｜易</span><span class="q-title">第一個函數</span></div><div class="q-text"><p>寫一個函數 <code>double simple_interest(double principal, double rate, double years)</code> 回傳單利利息，在 main 中計算本金 200,000、年利率 1.8%、持有 2.5 年的利息。</p></div><button class="toggle" type="button" aria-expanded="false">顯示解答</button><div class="sol" hidden><div class="ans"><strong>答案</strong><div class="code"><button class="copy" type="button" aria-label="複製程式碼">複製</button><span class="lang">C++</span><pre><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iostream&gt;</span>
+      |                  ^~~~~~</code></pre><section class="cc" id="cc-s5-1"><h3 class="cc-h">Concept Check：5.1 函數基礎</h3><p class="cc-note">自編練習題（選擇、填空、預測輸出、找錯、寫程式），不是老師出的題目。寫程式題的參考答案都實際編譯執行過。</p><article class="q" id="q-s5-1-1" data-key="D" data-label="5.1 函數基礎 Q1"><div class="q-meta"><h4><a href="#q-s5-1-1">Q1</a></h4><span class="q-kind">選擇｜易</span><span class="q-title">函數組成</span></div><div class="q-text"><p><code>double npv(double rate, const std::vector&lt;double&gt; &amp;cf)</code> 中，<code>double</code>（最前面）代表什麼？</p></div><ol class="opts"><li data-k="A"><b>(A)</b><span>第一個參數的型態</span></li><li data-k="B"><b>(B)</b><span>函數體內所有變數的型態</span></li><li data-k="C"><b>(C)</b><span>函數名稱的一部分</span></li><li data-k="D"><b>(D)</b><span>函數回傳值的型態</span></li></ol><button class="toggle" type="button" aria-expanded="false">顯示解答</button><div class="sol" hidden><div class="ans"><strong>答案 (D)</strong><p>函數回傳值的型態</p></div><div class="why"><p class="sh">解析</p><p>寫在函數名稱前面的是回傳型態；括號裡的是形式參數列表。</p></div></div></article><article class="q" id="q-s5-1-2" data-key="D" data-label="5.1 函數基礎 Q2"><div class="q-meta"><h4><a href="#q-s5-1-2">Q2</a></h4><span class="q-kind">選擇｜中</span><span class="q-title">宣告與定義</span></div><div class="q-text"><p>關於函數宣告（原型），下列何者正確？</p></div><ol class="opts"><li data-k="A"><b>(A)</b><span>宣告必須包含完整的函數體</span></li><li data-k="B"><b>(B)</b><span>同一個函數有了定義，就不能再寫宣告</span></li><li data-k="C"><b>(C)</b><span>宣告與定義一定要寫在同一個 .cpp 檔案</span></li><li data-k="D"><b>(D)</b><span>宣告以分號結尾，描述名稱、參數與回傳型態</span></li></ol><button class="toggle" type="button" aria-expanded="false">顯示解答</button><div class="sol" hidden><div class="ans"><strong>答案 (D)</strong><p>宣告以分號結尾，描述名稱、參數與回傳型態</p></div><div class="why"><p class="sh">解析</p><p>宣告只描述介面，以分號結尾，通常放在標頭檔；定義才有函數體，可以放在另一個 .cpp。</p></div></div></article><article class="q" id="q-s5-1-3" data-label="5.1 函數基礎 Q3"><div class="q-meta"><h4><a href="#q-s5-1-3">Q3</a></h4><span class="q-kind">寫程式｜易</span><span class="q-title">第一個函數</span></div><div class="q-text"><p>寫一個函數 <code>double simple_interest(double principal, double rate, double years)</code> 回傳單利利息，在 main 中計算本金 200,000、年利率 1.8%、持有 2.5 年的利息。</p></div><button class="toggle" type="button" aria-expanded="false">顯示解答</button><div class="sol" hidden><div class="ans"><strong>答案</strong><div class="code"><button class="copy" type="button" aria-label="複製程式碼">複製</button><span class="lang">C++</span><pre><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iostream&gt;</span>
 
 <span class="kt">double</span><span class="w"> </span><span class="nf">simple_interest</span><span class="p">(</span><span class="kt">double</span><span class="w"> </span><span class="n">principal</span><span class="p">,</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">rate</span><span class="p">,</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">years</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">principal</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">rate</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">years</span><span class="p">;</span>
@@ -143,11 +143,11 @@ main.cpp:3:8: note: declared here
 <span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"利息 = "</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">simple_interest</span><span class="p">(</span><span class="mi">200000</span><span class="p">,</span><span class="w"> </span><span class="mf">0.018</span><span class="p">,</span><span class="w"> </span><span class="mf">2.5</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span>
 <span class="p">}</span>
 </code></pre></div>
-<pre class="out" data-title="執行結果"><code>利息 = 9000</code></pre></div></div></article></section></section><section class="sec" id="s5-2" data-label="5.2 參數傳遞：傳值、傳參考、傳指標"><h2><span class="num">5.2</span>參數傳遞：傳值、傳參考、傳指標</h2><p>這是本章最重要的一節。老師的說法：每次呼叫函數時，形參都會<strong>重新建立</strong>，並用實參<strong>初始化</strong>。差別只在於形參是「普通變數」還是「<span class="gl" tabindex="0" role="button" data-g="參考">參考</span>」：</p>
+<pre class="out" data-title="執行結果"><code>利息 = 9000</code></pre></div></div></article></section></section><section class="sec" id="s5-2" data-label="5.2 參數傳遞：傳值、傳參考、傳指標"><h2><span class="num">5.2</span>參數傳遞：傳值、傳參考、傳指標</h2><p>這是本章最重要的一節。老師的說法：每次呼叫函數時，參數都會<strong>重新建立</strong>，並用引數<strong>初始化</strong>。差別只在於參數是「普通變數」還是「<span class="gl" tabindex="0" role="button" data-g="參考">參考</span>」：</p>
 <h3 id="s5-2-1">傳值：函數拿到的是副本</h3>
 <div class="code"><button class="copy" type="button" aria-label="複製程式碼">複製</button><span class="lang">C++</span><pre><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iostream&gt;</span>
 
-<span class="kt">void</span><span class="w"> </span><span class="nf">add_interest</span><span class="p">(</span><span class="kt">double</span><span class="w"> </span><span class="n">balance</span><span class="p">,</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">r</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">    </span><span class="c1">// balance 是實參的「副本」</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">add_interest</span><span class="p">(</span><span class="kt">double</span><span class="w"> </span><span class="n">balance</span><span class="p">,</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">r</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">    </span><span class="c1">// balance 是引數的「副本」</span>
 <span class="w">    </span><span class="n">balance</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">balance</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="mi">1</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">r</span><span class="p">);</span>
 <span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"函數內 balance = "</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">balance</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span>
 <span class="p">}</span>
@@ -161,11 +161,11 @@ main.cpp:3:8: note: declared here
 </code></pre></div>
 <pre class="out" data-title="執行結果"><code>函數內 balance = 10500
 main 的 account = 10000（沒有變！）</code></pre>
-<p><strong>傳值</strong>（pass by value）：實參的值被<strong>複製</strong>到形參。函數裡怎麼改都只是改副本，呼叫端的變數不受影響。函數結束時，形參跟著被銷毀。</p>
+<p><strong>傳值</strong>（pass by value）：引數的值被<strong>複製</strong>到參數。函數裡怎麼改都只是改副本，呼叫端的變數不受影響。函數結束時，參數跟著被銷毀。</p>
 <h3 id="s5-2-2">傳參考：函數拿到的是本人</h3>
 <div class="code"><button class="copy" type="button" aria-label="複製程式碼">複製</button><span class="lang">C++</span><pre><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iostream&gt;</span>
 
-<span class="kt">void</span><span class="w"> </span><span class="nf">add_interest</span><span class="p">(</span><span class="kt">double</span><span class="w"> </span><span class="o">&amp;</span><span class="n">balance</span><span class="p">,</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">r</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">   </span><span class="c1">// balance 是實參的別名</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">add_interest</span><span class="p">(</span><span class="kt">double</span><span class="w"> </span><span class="o">&amp;</span><span class="n">balance</span><span class="p">,</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">r</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">   </span><span class="c1">// balance 是引數的別名</span>
 <span class="w">    </span><span class="n">balance</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">balance</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="mi">1</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">r</span><span class="p">);</span>
 <span class="p">}</span>
 
@@ -178,7 +178,7 @@ main 的 account = 10000（沒有變！）</code></pre>
 <span class="p">}</span>
 </code></pre></div>
 <pre class="out" data-title="執行結果"><code>account = 11025</code></pre>
-<p><strong>傳參考</strong>（pass by reference）：形參是實參的<strong>別名</strong>，在函數裡改形參就是改實參本身。</p>
+<p><strong>傳參考</strong>（pass by reference）：參數是引數的<strong>別名</strong>，在函數裡改參數就是改引數本身。</p>
 <h3 id="s5-2-3">傳指標：傳的是位址的副本</h3>
 <div class="code"><button class="copy" type="button" aria-label="複製程式碼">複製</button><span class="lang">C++</span><pre><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iostream&gt;</span>
 
@@ -196,7 +196,7 @@ main 的 account = 10000（沒有變！）</code></pre>
 <span class="p">}</span>
 </code></pre></div>
 <pre class="out" data-title="執行結果"><code>i = 0，p 還指向 i 嗎？1</code></pre>
-<p><span class="gl" tabindex="0" role="button" data-g="指標">指標</span>本身也是<strong>傳值</strong>：形參得到的是「<span class="gl" tabindex="0" role="button" data-g="位址">位址</span>的副本」。透過這個位址可以修改它指向的<span class="gl" tabindex="0" role="button" data-g="物件">物件</span>（<code>*ip = 0</code>），但改變形參指標本身（<code>ip = nullptr</code>）不會影響呼叫端。C 語言沒有參考，只能用指標；C++ 則<strong>優先用參考</strong>。</p>
+<p><span class="gl" tabindex="0" role="button" data-g="指標">指標</span>本身也是<strong>傳值</strong>：參數得到的是「<span class="gl" tabindex="0" role="button" data-g="位址">位址</span>的副本」。透過這個位址可以修改它指向的<span class="gl" tabindex="0" role="button" data-g="物件">物件</span>（<code>*ip = 0</code>），但改變參數指標本身（<code>ip = nullptr</code>）不會影響呼叫端。C 語言沒有參考，只能用指標；C++ 則<strong>優先用參考</strong>。</p>
 <h3 id="s5-2-4">三種方式比一比</h3>
 <table>
 <thead>
@@ -292,7 +292,7 @@ main.cpp:10:9: warning: unused variable ‘k’ [-Wunused-variable]
    10 |     int k = count_char(&quot;Hello World&quot;, &#x27;o&#x27;);   // 錯誤：字面值不能綁定到非 const 參考
       |         ^</code></pre>
 <h3 id="s5-2-6">用參考「回傳」多個結果</h3>
-<p>函數只能 return 一個值。需要好幾個結果時，可以用參考形參把結果帶出去：</p>
+<p>函數只能 return 一個值。需要好幾個結果時，可以用參考參數把結果帶出去：</p>
 <div class="code"><button class="copy" type="button" aria-label="複製程式碼">複製</button><span class="lang">C++</span><pre><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iostream&gt;</span>
 <span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;vector&gt;</span>
 
@@ -327,11 +327,11 @@ main.cpp:10:9: warning: unused variable ‘k’ [-Wunused-variable]
 <span class="w">    </span><span class="n">f</span><span class="p">(</span><span class="n">y</span><span class="p">,</span><span class="w"> </span><span class="n">x</span><span class="p">);</span>
 <span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">" "</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">y</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span>
 <span class="p">}</span>
-</code></pre></div></div><button class="toggle" type="button" aria-expanded="false">顯示解答</button><div class="sol" hidden><div class="ans"><strong>答案</strong><pre class="out" data-title="執行結果"><code>11 12</code></pre></div><div class="why"><p class="sh">解析</p><p>第一次 f(x, y)：a 是 x 的副本（x 不變），b 是 y 的別名，y = 12。第二次 f(y, x)：a 是 y 的副本，b 是 x 的別名，x = 11。</p></div></div></article><article class="q" id="q-s5-2-2" data-key="D" data-label="5.2 參數傳遞：傳值、傳參考、傳指標 Q2"><div class="q-meta"><h4><a href="#q-s5-2-2">Q2</a></h4><span class="q-kind">選擇｜中</span><span class="q-title">選擇傳遞方式</span></div><div class="q-text"><p>函數要讀取一個有 50 萬筆價格的 <code>std::vector&lt;double&gt;</code> 來計算平均，最恰當的形參寫法是？</p></div><ol class="opts"><li data-k="A"><b>(A)</b><span><code>std::vector&lt;double&gt; p</code></span></li><li data-k="B"><b>(B)</b><span><code>std::vector&lt;double&gt; &amp;p</code></span></li><li data-k="C"><b>(C)</b><span><code>const std::vector&lt;double&gt; *&amp;p</code></span></li><li data-k="D"><b>(D)</b><span><code>const std::vector&lt;double&gt; &amp;p</code></span></li></ol><button class="toggle" type="button" aria-expanded="false">顯示解答</button><div class="sol" hidden><div class="ans"><strong>答案 (D)</strong><code>const std::vector&lt;double&gt; &amp;p</code></div><div class="why"><p class="sh">解析</p><p>const 參考不複製大量資料，又保證函數不會修改它，也能接受臨時物件。(A) 會複製 50 萬筆；(B) 允許修改且不能接受臨時物件；(C) 可行但呼叫時要取位址、還要防範空指標。</p></div></div></article><article class="q" id="q-s5-2-3" data-label="5.2 參數傳遞：傳值、傳參考、傳指標 Q3"><div class="q-meta"><h4><a href="#q-s5-2-3">Q3</a></h4><span class="q-kind">找錯｜中</span><span class="q-title">交換失敗</span></div><div class="q-text"><p>下面的交換函數為什麼沒有效果？請修正。</p>
+</code></pre></div></div><button class="toggle" type="button" aria-expanded="false">顯示解答</button><div class="sol" hidden><div class="ans"><strong>答案</strong><pre class="out" data-title="執行結果"><code>11 12</code></pre></div><div class="why"><p class="sh">解析</p><p>第一次 f(x, y)：a 是 x 的副本（x 不變），b 是 y 的別名，y = 12。第二次 f(y, x)：a 是 y 的副本，b 是 x 的別名，x = 11。</p></div></div></article><article class="q" id="q-s5-2-2" data-key="D" data-label="5.2 參數傳遞：傳值、傳參考、傳指標 Q2"><div class="q-meta"><h4><a href="#q-s5-2-2">Q2</a></h4><span class="q-kind">選擇｜中</span><span class="q-title">選擇傳遞方式</span></div><div class="q-text"><p>函數要讀取一個有 50 萬筆價格的 <code>std::vector&lt;double&gt;</code> 來計算平均，最恰當的參數寫法是？</p></div><ol class="opts"><li data-k="A"><b>(A)</b><span><code>std::vector&lt;double&gt; p</code></span></li><li data-k="B"><b>(B)</b><span><code>std::vector&lt;double&gt; &amp;p</code></span></li><li data-k="C"><b>(C)</b><span><code>const std::vector&lt;double&gt; *&amp;p</code></span></li><li data-k="D"><b>(D)</b><span><code>const std::vector&lt;double&gt; &amp;p</code></span></li></ol><button class="toggle" type="button" aria-expanded="false">顯示解答</button><div class="sol" hidden><div class="ans"><strong>答案 (D)</strong><code>const std::vector&lt;double&gt; &amp;p</code></div><div class="why"><p class="sh">解析</p><p>const 參考不複製大量資料，又保證函數不會修改它，也能接受臨時物件。(A) 會複製 50 萬筆；(B) 允許修改且不能接受臨時物件；(C) 可行但呼叫時要取位址、還要防範空指標。</p></div></div></article><article class="q" id="q-s5-2-3" data-label="5.2 參數傳遞：傳值、傳參考、傳指標 Q3"><div class="q-meta"><h4><a href="#q-s5-2-3">Q3</a></h4><span class="q-kind">找錯｜中</span><span class="q-title">交換失敗</span></div><div class="q-text"><p>下面的交換函數為什麼沒有效果？請修正。</p>
 <div class="code"><button class="copy" type="button" aria-label="複製程式碼">複製</button><span class="lang">C++</span><pre><code><span class="kt">void</span><span class="w"> </span><span class="nf">swap_rate</span><span class="p">(</span><span class="kt">double</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">b</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="n">t</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">a</span><span class="p">;</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">b</span><span class="p">;</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">t</span><span class="p">;</span>
 <span class="p">}</span>
-</code></pre></div></div><button class="toggle" type="button" aria-expanded="false">顯示解答</button><div class="sol" hidden><div class="ans"><strong>答案</strong><p>形參是傳值，函數只交換了兩個副本，呼叫端的變數不受影響。改成傳參考：</p>
+</code></pre></div></div><button class="toggle" type="button" aria-expanded="false">顯示解答</button><div class="sol" hidden><div class="ans"><strong>答案</strong><p>參數是傳值，函數只交換了兩個副本，呼叫端的變數不受影響。改成傳參考：</p>
 <div class="code"><button class="copy" type="button" aria-label="複製程式碼">複製</button><span class="lang">C++</span><pre><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iostream&gt;</span>
 <span class="kt">void</span><span class="w"> </span><span class="nf">swap_rate</span><span class="p">(</span><span class="kt">double</span><span class="w"> </span><span class="o">&amp;</span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="o">&amp;</span><span class="n">b</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="n">t</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">a</span><span class="p">;</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">b</span><span class="p">;</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">t</span><span class="p">;</span>
@@ -364,7 +364,7 @@ main.cpp:10:9: warning: unused variable ‘k’ [-Wunused-variable]
 <span class="p">}</span>
 </code></pre></div>
 <pre class="out" data-title="執行結果"><code>min -1.5，max 4.8，avg 1.86</code></pre></div></div></article></section></section><section class="sec" id="s5-3" data-label="5.3 把陣列傳進函數"><h2><span class="num">5.3</span>把陣列傳進函數</h2><h3 id="s5-3-1">陣列傳的是首元素位址</h3>
-<p><span class="gl" tabindex="0" role="button" data-g="陣列">陣列</span>不能複製，所以<strong>無法<span class="gl" tabindex="0" role="button" data-g="傳值">傳值</span></strong>。把陣列名稱當實參時，傳過去的是<strong>首元素的位址</strong>——形參和實參指向同一塊記憶體，函數裡改元素會改到原陣列：</p>
+<p><span class="gl" tabindex="0" role="button" data-g="陣列">陣列</span>不能複製，所以<strong>無法<span class="gl" tabindex="0" role="button" data-g="傳值">傳值</span></strong>。把陣列名稱當引數時，傳過去的是<strong>首元素的位址</strong>——參數和引數指向同一塊記憶體，函數裡改元素會改到原陣列：</p>
 <div class="code"><button class="copy" type="button" aria-label="複製程式碼">複製</button><span class="lang">C++</span><pre><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iostream&gt;</span>
 
 <span class="kt">void</span><span class="w"> </span><span class="nf">change_value</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">a</span><span class="p">[])</span><span class="w"> </span><span class="p">{</span><span class="w">        </span><span class="c1">// 寫成 int a[] 或 int *a 完全相同</span>
@@ -396,7 +396,7 @@ main.cpp:10:9: warning: unused variable ‘k’ [-Wunused-variable]
 sum = 7，main 中 sizeof(cf) = 24
 函數內 sizeof(arr) = 8（只是一個指標的大小）</code></pre>
 <ul>
-<li><code>int a[]</code>、<code>int a[10]</code>、<code>int *a</code> 當形參時<strong>完全一樣</strong>，都是指標。</li>
+<li><code>int a[]</code>、<code>int a[10]</code>、<code>int *a</code> 當參數時<strong>完全一樣</strong>，都是指標。</li>
 <li>進了函數，<code>sizeof</code> 量到的是指標大小，<strong>不知道陣列有多長</strong>——所以 C 風格的寫法一定要多傳一個長度參數，也要自己確保不越界。</li>
 <li>這正是用 <code>std::vector</code>（自帶 <code>size()</code>）傳參數的理由。</li>
 </ul>
@@ -428,9 +428,9 @@ sum = 7，main 中 sizeof(cf) = 24
 4 5 6</code></pre>
 <ul>
 <li><code>int (&amp;arr)[5]</code> 綁定「5 個 int 的陣列」，長度被保留下來，可以用 range for；代價是只能接受剛好長度 5 的陣列。</li>
-<li>二維陣列傳進函數時，首元素是「一列」（<code>int[3]</code>），所以形參是 <code>int (*m)[3]</code>，<strong>除了第一維，其他維度都要寫明</strong>。</li>
+<li>二維陣列傳進函數時，首元素是「一列」（<code>int[3]</code>），所以參數是 <code>int (*m)[3]</code>，<strong>除了第一維，其他維度都要寫明</strong>。</li>
 <li>實務上：一維用 <code>std::vector&lt;double&gt;</code>，二維用 <code>std::vector&lt;std::vector&lt;double&gt;&gt;</code>，以 <code>const&amp;</code> 傳遞，就不用處理這些細節。</li>
-</ul><section class="cc" id="cc-s5-3"><h3 class="cc-h">Concept Check：5.3 把陣列傳進函數</h3><p class="cc-note">自編練習題（選擇、填空、預測輸出、找錯、寫程式），不是老師出的題目。寫程式題的參考答案都實際編譯執行過。</p><article class="q" id="q-s5-3-1" data-key="B" data-label="5.3 把陣列傳進函數 Q1"><div class="q-meta"><h4><a href="#q-s5-3-1">Q1</a></h4><span class="q-kind">選擇｜中</span><span class="q-title">陣列形參</span></div><div class="q-text"><p><code>void f(double a[100]);</code> 這個宣告中，形參 a 的實際型態是？</p></div><ol class="opts"><li data-k="A"><b>(A)</b><span>100 個 double 的陣列</span></li><li data-k="B"><b>(B)</b><span><code>double*</code></span></li><li data-k="C"><b>(C)</b><span><code>double&amp;</code></span></li><li data-k="D"><b>(D)</b><span><code>double[100]&amp;</code></span></li></ol><button class="toggle" type="button" aria-expanded="false">顯示解答</button><div class="sol" hidden><div class="ans"><strong>答案 (B)</strong><code>double*</code></div><div class="why"><p class="sh">解析</p><p>陣列形參會被調整成指標，100 只是說明用途，編譯器不檢查，傳任何長度的 double 陣列都可以。</p></div></div></article><article class="q" id="q-s5-3-2" data-label="5.3 把陣列傳進函數 Q2"><div class="q-meta"><h4><a href="#q-s5-3-2">Q2</a></h4><span class="q-kind">簡答｜中</span><span class="q-title">為什麼要傳長度</span></div><div class="q-text"><p>為什麼 C 風格的陣列函數（如 <code>double sum(const double *x, int n)</code>）需要多傳一個 n？在函數裡用 <code>sizeof(x)/sizeof(x[0])</code> 為什麼不行？</p></div><button class="toggle" type="button" aria-expanded="false">顯示解答</button><div class="sol" hidden><div class="ans"><strong>答案</strong><p>陣列傳進函數時只傳了首元素的位址，形參 x 是指標，函數無法得知陣列的長度。sizeof(x) 量到的是指標的大小（64 位元系統 8 bytes），除以 sizeof(double) 得到 1，跟陣列真正的長度無關。所以長度必須由呼叫端另外傳進來；或者改用 std::vector，它自己記得 size()。</p></div></div></article></section></section><section class="sec" id="s5-4" data-label="5.4 回傳值"><h2><span class="num">5.4</span>回傳值</h2><h3 id="s5-4-1">return 的機制</h3>
+</ul><section class="cc" id="cc-s5-3"><h3 class="cc-h">Concept Check：5.3 把陣列傳進函數</h3><p class="cc-note">自編練習題（選擇、填空、預測輸出、找錯、寫程式），不是老師出的題目。寫程式題的參考答案都實際編譯執行過。</p><article class="q" id="q-s5-3-1" data-key="B" data-label="5.3 把陣列傳進函數 Q1"><div class="q-meta"><h4><a href="#q-s5-3-1">Q1</a></h4><span class="q-kind">選擇｜中</span><span class="q-title">陣列參數</span></div><div class="q-text"><p><code>void f(double a[100]);</code> 這個宣告中，參數 a 的實際型態是？</p></div><ol class="opts"><li data-k="A"><b>(A)</b><span>100 個 double 的陣列</span></li><li data-k="B"><b>(B)</b><span><code>double*</code></span></li><li data-k="C"><b>(C)</b><span><code>double&amp;</code></span></li><li data-k="D"><b>(D)</b><span><code>double[100]&amp;</code></span></li></ol><button class="toggle" type="button" aria-expanded="false">顯示解答</button><div class="sol" hidden><div class="ans"><strong>答案 (B)</strong><code>double*</code></div><div class="why"><p class="sh">解析</p><p>陣列參數會被調整成指標，100 只是說明用途，編譯器不檢查，傳任何長度的 double 陣列都可以。</p></div></div></article><article class="q" id="q-s5-3-2" data-label="5.3 把陣列傳進函數 Q2"><div class="q-meta"><h4><a href="#q-s5-3-2">Q2</a></h4><span class="q-kind">簡答｜中</span><span class="q-title">為什麼要傳長度</span></div><div class="q-text"><p>為什麼 C 風格的陣列函數（如 <code>double sum(const double *x, int n)</code>）需要多傳一個 n？在函數裡用 <code>sizeof(x)/sizeof(x[0])</code> 為什麼不行？</p></div><button class="toggle" type="button" aria-expanded="false">顯示解答</button><div class="sol" hidden><div class="ans"><strong>答案</strong><p>陣列傳進函數時只傳了首元素的位址，參數 x 是指標，函數無法得知陣列的長度。sizeof(x) 量到的是指標的大小（64 位元系統 8 bytes），除以 sizeof(double) 得到 1，跟陣列真正的長度無關。所以長度必須由呼叫端另外傳進來；或者改用 std::vector，它自己記得 size()。</p></div></div></article></section></section><section class="sec" id="s5-4" data-label="5.4 回傳值"><h2><span class="num">5.4</span>回傳值</h2><h3 id="s5-4-1">return 的機制</h3>
 <p>回傳值的機制和初始化一樣：<strong>用 return 的值初始化呼叫端的一個臨時物件</strong>。回傳型態不是參考時，回傳的是<strong>副本</strong>。</p>
 <div class="code"><button class="copy" type="button" aria-label="複製程式碼">複製</button><span class="lang">C++</span><pre><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iostream&gt;</span>
 <span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;string&gt;</span>
@@ -589,7 +589,7 @@ main.cpp:4:9: note: declared here
 
 <span class="kt">int</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">5</span><span class="p">;</span><span class="w">                   </span><span class="c1">// 全域變數：定義在所有函數外</span>
 
-<span class="kt">void</span><span class="w"> </span><span class="nf">look</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">b</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">           </span><span class="c1">// 形參 a、b 是區域變數，遮住同名的全域變數</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">look</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">b</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">           </span><span class="c1">// 參數 a、b 是區域變數，遮住同名的全域變數</span>
 <span class="w">    </span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">123</span><span class="p">;</span>
 <span class="w">    </span><span class="n">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">456</span><span class="p">;</span>
 <span class="p">}</span>
@@ -603,7 +603,7 @@ main.cpp:4:9: note: declared here
 </code></pre></div>
 <pre class="out" data-title="執行結果"><code>a = 4，b = 5</code></pre>
 <ul>
-<li><strong>區域變數</strong>：定義在函數（或區塊）內，包括形參。只在該範圍內有效，函數結束就被釋放。不同函數可以用同樣的名字，互不干擾。</li>
+<li><strong>區域變數</strong>：定義在函數（或區塊）內，包括參數。只在該範圍內有效，函數結束就被釋放。不同函數可以用同樣的名字，互不干擾。</li>
 <li><strong>全域變數</strong>：定義在所有函數外，從定義處到檔案結尾都看得到，整個程式執行期間都存在。</li>
 <li>同名時，區域變數會<strong>遮住</strong>全域變數。</li>
 <li>老師的建議：<strong>盡量不要用全域變數</strong>——任何函數都能改它，程式一大就很難追查是誰改的，也降低可讀性。</li>
@@ -611,7 +611,7 @@ main.cpp:4:9: note: declared here
 <h3 id="s5-5-2">儲存位置：堆疊與靜態儲存區</h3>
 <p>以「存在多久」來分：</p>
 <ul>
-<li><strong>動態儲存（<span class="gl" tabindex="0" role="button" data-g="堆疊">堆疊</span>，stack）</strong>：形參、區域變數、函數的返回位址。呼叫時配置、結束時釋放——每次呼叫，區域變數的位址可能都不同。</li>
+<li><strong>動態儲存（<span class="gl" tabindex="0" role="button" data-g="堆疊">堆疊</span>，stack）</strong>：參數、區域變數、函數的返回位址。呼叫時配置、結束時釋放——每次呼叫，區域變數的位址可能都不同。</li>
 <li><strong>靜態儲存區</strong>：全域變數、static 變數。程式開始前配置，程式結束才釋放。</li>
 </ul>
 <h3 id="s5-5-3">static 區域變數：記得上一次的值</h3>
@@ -683,7 +683,7 @@ c = 6，d = 4
 <div class="code"><button class="copy" type="button" aria-label="複製程式碼">複製</button><span class="lang">C++</span><pre><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iostream&gt;</span>
 <span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;cmath&gt;</span>
 
-<span class="c1">// 形參可以有預設值：沒傳時就用預設值。有預設值的形參必須放在最後面</span>
+<span class="c1">// 參數可以有預設值：沒傳時就用預設值。有預設值的參數必須放在最後面</span>
 <span class="kt">double</span><span class="w"> </span><span class="nf">fv</span><span class="p">(</span><span class="kt">double</span><span class="w"> </span><span class="n">pv</span><span class="p">,</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">rate</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">years</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">m</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">   </span><span class="c1">// m：每年複利次數</span>
 <span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">pv</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">pow</span><span class="p">(</span><span class="mi">1</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">rate</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">m</span><span class="p">,</span><span class="w"> </span><span class="n">m</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">years</span><span class="p">);</span>
 <span class="p">}</span>
@@ -746,9 +746,9 @@ int：3
 double：3
 string：3</code></pre>
 <ul>
-<li><strong>重載</strong>（overload）：同一個作用域內，函數名稱相同但<strong>形參列表不同</strong>（個數或型態不同）。</li>
-<li>編譯器依<strong>實參的型態</strong>挑選最匹配的版本（精確匹配優於需要轉換的匹配）。</li>
-<li>函數的<strong>簽名</strong>（signature）= 名稱 + 形參的個數與型態，<strong>不含回傳型態</strong>。所以只有回傳型態不同不能重載：</li>
+<li><strong>重載</strong>（overload）：同一個作用域內，函數名稱相同但<strong>參數列表不同</strong>（個數或型態不同）。</li>
+<li>編譯器依<strong>引數的型態</strong>挑選最匹配的版本（精確匹配優於需要轉換的匹配）。</li>
+<li>函數的<strong>簽名</strong>（signature）= 名稱 + 參數的個數與型態，<strong>不含回傳型態</strong>。所以只有回傳型態不同不能重載：</li>
 </ul>
 <div class="code"><button class="copy" type="button" aria-label="複製程式碼">複製</button><span class="lang">C++</span><pre><code><span class="kt">int</span><span class="w"> </span><span class="nf">round_price</span><span class="p">(</span><span class="kt">double</span><span class="w"> </span><span class="n">p</span><span class="p">);</span>
 <span class="kt">double</span><span class="w"> </span><span class="nf">round_price</span><span class="p">(</span><span class="kt">double</span><span class="w"> </span><span class="n">p</span><span class="p">);</span><span class="w">     </span><span class="c1">// 錯誤：只有回傳型態不同</span>
@@ -762,12 +762,12 @@ main.cpp:1:5: note: old declaration ‘int round_price(double)’
     1 | int round_price(double p);
       |     ^~~~~~~~~~~</code></pre>
 <ul>
-<li>形參名稱不同、或只差 Top-Level const（<code>f(int)</code> 與 <code>f(const int)</code>）也算同一個函數；但<strong>指標或參考的 Low-Level const 可以區分</strong>：<code>f(Account&amp;)</code> 與 <code>f(const Account&amp;)</code> 是兩個函數，非 const 物件會優先選前者。</li>
+<li>參數名稱不同、或只差 Top-Level const（<code>f(int)</code> 與 <code>f(const int)</code>）也算同一個函數；但<strong>指標或參考的 Low-Level const 可以區分</strong>：<code>f(Account&amp;)</code> 與 <code>f(const Account&amp;)</code> 是兩個函數，非 const 物件會優先選前者。</li>
 <li>匹配不清楚時編譯器會報「模糊」（ambiguous）錯誤：</li>
 </ul>
 <div class="code"><button class="copy" type="button" aria-label="複製程式碼">複製</button><span class="lang">C++</span><pre><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iostream&gt;</span>
 
-<span class="kt">void</span><span class="w"> </span><span class="nf">f</span><span class="p">(</span><span class="kt">int</span><span class="p">)</span><span class="w">        </span><span class="p">{</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"f(int)</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span><span class="w"> </span><span class="p">}</span><span class="w">          </span><span class="c1">// 不使用的形參可以不寫名字</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">f</span><span class="p">(</span><span class="kt">int</span><span class="p">)</span><span class="w">        </span><span class="p">{</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"f(int)</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span><span class="w"> </span><span class="p">}</span><span class="w">          </span><span class="c1">// 不使用的參數可以不寫名字</span>
 <span class="kt">void</span><span class="w"> </span><span class="nf">f</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="o">&amp;</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"f(const int&amp;)</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
 
 <span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
@@ -779,12 +779,12 @@ main.cpp:1:5: note: old declaration ‘int round_price(double)’
     7 |     f(10);      // 錯誤：兩個版本一樣好，編譯器無法決定
       |     ~^~~~
 main.cpp:3:6: note: candidate: ‘void f(int)’
-    3 | void f(int)        { std::cout &lt;&lt; &quot;f(int)\n&quot;; }          // 不使用的形參可以不寫名字
+    3 | void f(int)        { std::cout &lt;&lt; &quot;f(int)\n&quot;; }          // 不使用的參數可以不寫名字
       |      ^
 main.cpp:4:6: note: candidate: ‘void f(const int&amp;)’
     4 | void f(const int &amp;) { std::cout &lt;&lt; &quot;f(const int&amp;)\n&quot;; }
       |      ^</code></pre>
-<p>老師整理的建議：要修改傳入變數用 <code>f(int&amp;)</code>；只讀用 <code>f(const int&amp;)</code>（可接受左值與右值）；需要針對臨時值最佳化時才加 <code>f(int&amp;&amp;)</code>；<strong>不要同時定義 <code>f(int)</code> 和 <code>f(const int&amp;)</code></strong>。</p><section class="cc" id="cc-s5-6"><h3 class="cc-h">Concept Check：5.6 預設引數、inline 與函數重載</h3><p class="cc-note">自編練習題（選擇、填空、預測輸出、找錯、寫程式），不是老師出的題目。寫程式題的參考答案都實際編譯執行過。</p><article class="q" id="q-s5-6-1" data-key="D" data-label="5.6 預設引數、inline 與函數重載 Q1"><div class="q-meta"><h4><a href="#q-s5-6-1">Q1</a></h4><span class="q-kind">選擇｜易</span><span class="q-title">預設引數</span></div><div class="q-text"><p>下列哪一個宣告是<strong>錯誤</strong>的？</p></div><ol class="opts"><li data-k="A"><b>(A)</b><span><code>double f(double a, double b = 1.0);</code></span></li><li data-k="B"><b>(B)</b><span><code>double f(double a = 0, double b = 1.0);</code></span></li><li data-k="C"><b>(C)</b><span><code>double f(double a, int n = 1, int m = 2);</code></span></li><li data-k="D"><b>(D)</b><span><code>double f(double a = 0, double b);</code></span></li></ol><button class="toggle" type="button" aria-expanded="false">顯示解答</button><div class="sol" hidden><div class="ans"><strong>答案 (D)</strong><code>double f(double a = 0, double b);</code></div><div class="why"><p class="sh">解析</p><p>有預設值的形參必須放在最右邊；a 有預設值而後面的 b 沒有，是錯的。</p></div></div></article><article class="q" id="q-s5-6-2" data-key="A" data-label="5.6 預設引數、inline 與函數重載 Q2"><div class="q-meta"><h4><a href="#q-s5-6-2">Q2</a></h4><span class="q-kind">選擇｜中</span><span class="q-title">重載的條件</span></div><div class="q-text"><p>下列哪一組可以構成合法的函數重載？</p></div><ol class="opts"><li data-k="A"><b>(A)</b><span><code>void f(double);</code> 與 <code>void f(double, int);</code></span></li><li data-k="B"><b>(B)</b><span><code>void f(int value);</code> 與 <code>void f(int amount);</code></span></li><li data-k="C"><b>(C)</b><span><code>int f(int);</code> 與 <code>double f(int);</code></span></li><li data-k="D"><b>(D)</b><span><code>void f(int);</code> 與 <code>void f(const int);</code></span></li></ol><button class="toggle" type="button" aria-expanded="false">顯示解答</button><div class="sol" hidden><div class="ans"><strong>答案 (A)</strong><p><code>void f(double);</code> 與 <code>void f(double, int);</code></p></div><div class="why"><p class="sh">解析</p><p>形參個數不同可以重載。(C) 只差回傳型態；(B) 只差形參名稱；(D) 只差 Top-Level const，三者都被視為重複宣告。</p></div></div></article><article class="q" id="q-s5-6-3" data-label="5.6 預設引數、inline 與函數重載 Q3"><div class="q-meta"><h4><a href="#q-s5-6-3">Q3</a></h4><span class="q-kind">寫程式｜中</span><span class="q-title">重載報酬率函數</span></div><div class="q-text"><p>寫兩個同名函數 <code>ret</code>：<code>double ret(double p0, double p1)</code> 回傳單期報酬率；<code>double ret(const std::vector&lt;double&gt; &amp;p)</code> 回傳整段期間的累積報酬率（期末 / 期初 − 1）。測試 <code>ret(50, 55)</code> 與 <code>ret({50, 52, 49, 55, 60})</code>。</p></div><button class="toggle" type="button" aria-expanded="false">顯示解答</button><div class="sol" hidden><div class="ans"><strong>答案</strong><div class="code"><button class="copy" type="button" aria-label="複製程式碼">複製</button><span class="lang">C++</span><pre><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iostream&gt;</span>
+<p>老師整理的建議：要修改傳入變數用 <code>f(int&amp;)</code>；只讀用 <code>f(const int&amp;)</code>（可接受左值與右值）；需要針對臨時值最佳化時才加 <code>f(int&amp;&amp;)</code>；<strong>不要同時定義 <code>f(int)</code> 和 <code>f(const int&amp;)</code></strong>。</p><section class="cc" id="cc-s5-6"><h3 class="cc-h">Concept Check：5.6 預設引數、inline 與函數重載</h3><p class="cc-note">自編練習題（選擇、填空、預測輸出、找錯、寫程式），不是老師出的題目。寫程式題的參考答案都實際編譯執行過。</p><article class="q" id="q-s5-6-1" data-key="D" data-label="5.6 預設引數、inline 與函數重載 Q1"><div class="q-meta"><h4><a href="#q-s5-6-1">Q1</a></h4><span class="q-kind">選擇｜易</span><span class="q-title">預設引數</span></div><div class="q-text"><p>下列哪一個宣告是<strong>錯誤</strong>的？</p></div><ol class="opts"><li data-k="A"><b>(A)</b><span><code>double f(double a, double b = 1.0);</code></span></li><li data-k="B"><b>(B)</b><span><code>double f(double a = 0, double b = 1.0);</code></span></li><li data-k="C"><b>(C)</b><span><code>double f(double a, int n = 1, int m = 2);</code></span></li><li data-k="D"><b>(D)</b><span><code>double f(double a = 0, double b);</code></span></li></ol><button class="toggle" type="button" aria-expanded="false">顯示解答</button><div class="sol" hidden><div class="ans"><strong>答案 (D)</strong><code>double f(double a = 0, double b);</code></div><div class="why"><p class="sh">解析</p><p>有預設值的參數必須放在最右邊；a 有預設值而後面的 b 沒有，是錯的。</p></div></div></article><article class="q" id="q-s5-6-2" data-key="A" data-label="5.6 預設引數、inline 與函數重載 Q2"><div class="q-meta"><h4><a href="#q-s5-6-2">Q2</a></h4><span class="q-kind">選擇｜中</span><span class="q-title">重載的條件</span></div><div class="q-text"><p>下列哪一組可以構成合法的函數重載？</p></div><ol class="opts"><li data-k="A"><b>(A)</b><span><code>void f(double);</code> 與 <code>void f(double, int);</code></span></li><li data-k="B"><b>(B)</b><span><code>void f(int value);</code> 與 <code>void f(int amount);</code></span></li><li data-k="C"><b>(C)</b><span><code>int f(int);</code> 與 <code>double f(int);</code></span></li><li data-k="D"><b>(D)</b><span><code>void f(int);</code> 與 <code>void f(const int);</code></span></li></ol><button class="toggle" type="button" aria-expanded="false">顯示解答</button><div class="sol" hidden><div class="ans"><strong>答案 (A)</strong><p><code>void f(double);</code> 與 <code>void f(double, int);</code></p></div><div class="why"><p class="sh">解析</p><p>參數個數不同可以重載。(C) 只差回傳型態；(B) 只差參數名稱；(D) 只差 Top-Level const，三者都被視為重複宣告。</p></div></div></article><article class="q" id="q-s5-6-3" data-label="5.6 預設引數、inline 與函數重載 Q3"><div class="q-meta"><h4><a href="#q-s5-6-3">Q3</a></h4><span class="q-kind">寫程式｜中</span><span class="q-title">重載報酬率函數</span></div><div class="q-text"><p>寫兩個同名函數 <code>ret</code>：<code>double ret(double p0, double p1)</code> 回傳單期報酬率；<code>double ret(const std::vector&lt;double&gt; &amp;p)</code> 回傳整段期間的累積報酬率（期末 / 期初 − 1）。測試 <code>ret(50, 55)</code> 與 <code>ret({50, 52, 49, 55, 60})</code>。</p></div><button class="toggle" type="button" aria-expanded="false">顯示解答</button><div class="sol" hidden><div class="ans"><strong>答案</strong><div class="code"><button class="copy" type="button" aria-label="複製程式碼">複製</button><span class="lang">C++</span><pre><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iostream&gt;</span>
 <span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;vector&gt;</span>
 
 <span class="kt">double</span><span class="w"> </span><span class="nf">ret</span><span class="p">(</span><span class="kt">double</span><span class="w"> </span><span class="n">p0</span><span class="p">,</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">p1</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
@@ -857,7 +857,7 @@ main.cpp:4:6: note: candidate: ‘void f(const int&amp;)’
 907.029
 904.837</code></pre>
 <ul>
-<li>函數的<strong>型態</strong>由回傳型態與形參型態決定（與名稱無關）：<code>double(double, double)</code>。</li>
+<li>函數的<strong>型態</strong>由回傳型態與參數型態決定（與名稱無關）：<code>double(double, double)</code>。</li>
 <li>宣告函數指標：把函數名稱換成 <code>(*名稱)</code>——<code>double (*pf)(double, double)</code>。括號不能省，<code>double *pf(double, double)</code> 是「回傳 double* 的函數」。</li>
 <li>函數名稱會自動轉成指標，<code>pf = compound</code> 和 <code>pf = &amp;compound</code> 一樣；呼叫時 <code>pf(...)</code> 和 <code>(*pf)(...)</code> 一樣。</li>
 <li>把函數指標當參數，就能把「怎麼做」交給呼叫端決定——同一個 <code>pv</code> 函數換不同的折現方式。這種設計叫<strong>回呼</strong>（callback）或<strong>策略</strong>（strategy）。</li>
@@ -1059,19 +1059,19 @@ YTM = 3.78137%</code></pre>
 <span class="p">}</span>
 </code></pre></div>
 <pre class="out" data-title="執行結果"><code>3 檔</code></pre></div><div class="why"><p class="sh">解析</p><p>lo、hi 只需要讀取，以值捕捉即可；換成別的區間只要改兩個變數，lambda 不用動。</p></div></div></article><article class="q" id="q-s5-8-4" data-label="5.8 函數也是資料：函數指標、lambda、std::function Q4"><div class="q-meta"><h4><a href="#q-s5-8-4">Q4</a></h4><span class="q-kind">簡答｜難</span><span class="q-title">函數當參數的好處</span></div><div class="q-text"><p>「通用二分法」函數 <code>bisect(f, lo, hi)</code> 把要求根的函數當作參數傳入。相較於每個問題各寫一次二分法，這樣設計有什麼好處？</p></div><button class="toggle" type="button" aria-expanded="false">顯示解答</button><div class="sol" hidden><div class="ans"><strong>答案</strong><p>求根的演算法（區間砍半、判斷正負號、停止條件）只寫一次、測試一次，就能套用在任何單變數方程：殖利率、IRR、隱含波動度、損益兩平點等。問題本身由呼叫端用 lambda 描述，演算法與問題分離，程式碼不重複、更容易維護；要換成牛頓法，也只要換掉求根函數，不用改問題的描述。</p></div></div></article></section></section><section class="sec" id="s5-9" data-label="5.9 本章小結"><h2><span class="num">5.9</span>本章小結</h2><ul>
-<li><strong>函數</strong>：回傳型態、名稱、形參列表、函數體；呼叫時用實參初始化形參，控制權轉移到函數，<code>return</code> 帶回結果。先宣告才能呼叫；宣告放 <code>.h</code>、定義放 <code>.cpp</code>。</li>
+<li><strong>函數</strong>：回傳型態、名稱、參數列表、函數體；呼叫時用引數初始化參數，控制權轉移到函數，<code>return</code> 帶回結果。先宣告才能呼叫；宣告放 <code>.h</code>、定義放 <code>.cpp</code>。</li>
 <li><strong>參數傳遞</strong>：傳值（複製）、傳參考（別名，可修改呼叫端）、傳指標（位址的副本）；大物件只讀用 <code>const T&amp;</code>。</li>
 <li><strong>陣列參數</strong>：傳的是首元素位址，函數不知道長度；建議改用 vector。</li>
 <li><strong>回傳</strong>：回傳副本或參考；<strong>絕不回傳區域變數的參考或指標</strong>；回傳 vector、array 安全又有效率。</li>
 <li><strong>生命週期</strong>：區域變數在堆疊上、函數結束即消失；全域與 <code>static</code> 變數存在整個程式期間；<code>extern</code> 跨檔宣告、<code>static</code> 限本檔。</li>
-<li><strong>預設引數</strong>放在最右邊；<code>inline</code> 建議展開小函數；<strong><span class="gl" tabindex="0" role="button" data-g="重載">重載</span></strong>依形參列表區分，不看回傳型態。</li>
+<li><strong>預設引數</strong>放在最右邊；<code>inline</code> 建議展開小函數；<strong><span class="gl" tabindex="0" role="button" data-g="重載">重載</span></strong>依參數列表區分，不看回傳型態。</li>
 <li><strong>遞迴</strong>：終止條件＋縮小問題。</li>
 <li><strong>函數當資料</strong>：函數指標 <code>double (*pf)(double, double)</code>、lambda <code>[捕捉](參數){...}</code>、<code>std::function</code> 可裝任何可呼叫物件；可寫出通用的求根、排序、篩選工具。</li>
 </ul></section>
 <nav class="pager" aria-label="上一頁與下一頁"><a class="prev" href="ch04.html"><small>← 上一章</small>第 4 章　表達式、運算子與流程控制</a><a class="next" href="ch06.html"><small>下一章 →</small>第 6 章　命名空間、預處理與記憶體管理</a></nav></main>
 <footer class="site-foot"><span>金融程式計算：C++｜課程筆記</span></footer>
 <script src="assets/katex/katex.min.js"></script><script src="assets/katex/auto-render.min.js"></script>
-<script src="assets/search.js?v=ec31cdb7"></script>
-<script src="assets/glossary.js?v=463e3d05"></script>
+<script src="assets/search.js?v=b4b4d4bb"></script>
+<script src="assets/glossary.js?v=871f7617"></script>
 <script src="assets/site.js?v=484e1572"></script>
 </body></html>
