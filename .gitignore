@@ -1,0 +1,9 @@
+.DS_Store
+__pycache__/
+*.pyc
+*.bak*
+*.tgz
+*.tar
+_tmp*/
+_to_delete*/
+.Rhistory
