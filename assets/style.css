@@ -94,7 +94,7 @@ mark{background:#ffe27a;color:#1c2a39;padding:0 2px;border-radius:2px}
 .topbar .tb kbd{font:11px var(--mono);padding:1px 5px;border:1px solid #ffffff40;border-radius:4px;color:var(--head-muted)}
 .topbar .tb.icon{width:38px;padding:0}
 .progress{position:fixed;top:var(--header-h);left:0;right:0;z-index:39;height:3px;pointer-events:none}
-.progress span{display:block;height:100%;width:0;background:var(--accent);transition:width .1s linear}
+.progress span{display:block;height:100%;width:100%;transform-origin:0 50%;transform:scaleX(0);background:var(--accent)}
 .topbar .brand>span:not(.logo){overflow:hidden;text-overflow:ellipsis}
 @media(max-width:1560px){.topbar .brand>span.sub{display:none}}
 @media(max-width:1440px){.topbar .tb kbd{display:none}}

@@ -7,3 +7,4 @@ __pycache__/
 _tmp*/
 _to_delete*/
 .Rhistory
+.hallmark/

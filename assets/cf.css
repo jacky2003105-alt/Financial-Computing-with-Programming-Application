@@ -1,0 +1,199 @@
+/* Hallmark · shape: kept · genre: editorial · theme: Ink (deal 1/3, seed programming-course-notes-finance-4e8f·9d188df5·2026-12-25·r0) · redesign: restyle
+ * hero: kept · nav: kept · footer: kept · imagery: none · signature: code and its real compiler output set as one printed block, hairlines instead of colour · ink: paper
+ * axes: light/grotesk-sans/chromatic-teal · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P3 H2 E3 S3 R4 V3 · weakest: H, a notes site has no hero to judge; the chapter head carries the first screen as one roman heading */
+/* Hallmark · waive 22 · ink and greys at zero chroma · the theme prints in plain black */
+/* Hallmark · waive 37 · Epilogue and IBM Plex Mono carry Latin and code, PingFang TC or Noto Sans TC carry the Chinese text · every C++ chapter is written in Chinese, so the CJK face is a required fallback rather than a third voice */
+@import url("./tokens.css");
+@import url("./base.css");
+
+/* ---------- tokens: Ink, tuned for Chinese text ---------- */
+:root {
+  --font-cjk: "PingFang TC", "Noto Sans TC", "Noto Sans CJK TC", "Microsoft JhengHei", sans-serif;
+  --font-read: "Epilogue", var(--font-cjk), ui-sans-serif, system-ui, sans-serif;
+  --font-code: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, "Noto Sans Mono CJK TC", monospace;
+  --tracking-display: -0.01em;
+  --code-kw: oklch(42% 0.09 188);
+  --code-str: oklch(36% 0 0);
+  --code-num: oklch(30% 0 0);
+  --code-comment: oklch(52% 0 0);
+  --code-plain: oklch(20% 0 0);
+  --mark-ink: oklch(16% 0 0);
+  --mark-bg: oklch(93% 0.05 190);
+  --color-paper-glass: oklch(99.5% 0.003 100 / 0.94);
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-paper: oklch(17% 0 0); --color-paper-2: oklch(21% 0 0); --color-paper-3: oklch(26% 0 0);
+  --color-ink: oklch(95% 0 0); --color-ink-2: oklch(86% 0 0); --color-muted: oklch(70% 0 0);
+  --color-rule: oklch(32% 0 0); --color-rule-2: oklch(27% 0 0);
+  --color-accent: oklch(74% 0.1 188); --color-accent-ink: oklch(17% 0 0); --color-accent-soft: oklch(30% 0.05 190); --color-accent-soft-ink: oklch(90% 0.04 190);
+  --color-focus: oklch(74% 0.1 188);
+  --color-error: oklch(72% 0.15 27); --color-success: oklch(74% 0.12 150);
+  --code-kw: oklch(78% 0.09 188); --code-str: oklch(84% 0 0); --code-num: oklch(90% 0 0); --code-comment: oklch(66% 0 0); --code-plain: oklch(92% 0 0);
+  --mark-ink: oklch(95% 0 0); --mark-bg: oklch(34% 0.06 190);
+  --color-paper-glass: oklch(17% 0 0 / 0.94);
+}
+
+/* the shared stylesheet's names, pointed at the Ink tokens */
+body[data-course="cf"] {
+  --font: var(--font-read); --mono: var(--font-code);
+  --bg: var(--color-paper); --surface: var(--color-paper); --surface-2: var(--color-paper-2);
+  --line: var(--color-rule); --line-2: var(--color-rule);
+  --text: var(--color-ink-2); --text-2: var(--color-muted); --text-3: var(--color-muted);
+  --head: var(--color-paper); --head-2: var(--color-paper-2); --head-line: var(--color-rule); --head-text: var(--color-ink); --head-muted: var(--color-muted);
+  --link: var(--color-ink); --accent: var(--color-accent); --accent-soft: var(--color-accent-soft);
+  --ok: var(--color-ink); --ok-soft: var(--color-paper-2); --warn: var(--color-ink); --warn-soft: var(--color-paper-2);
+  --bad: var(--color-error); --bad-soft: var(--color-paper-2);
+  --purple: var(--color-ink); --purple-soft: var(--color-paper-2); --teal: var(--color-accent); --teal-soft: var(--color-paper-2);
+  --rust: var(--color-ink); --rust-soft: var(--color-paper-2);
+  --code-bg: var(--color-paper-2); --code-line: var(--color-rule); --inline-code: var(--color-paper-2);
+  --radius: var(--radius-card); --radius-s: 10px;
+  --shadow-1: none; --shadow-2: var(--shadow-card);
+  background: var(--color-paper); color: var(--color-ink-2);
+  font-family: var(--font-read); font-size: 17px; line-height: 1.85;
+}
+
+/* base.css is written for a landing page; a chapter reads at its own sizes */
+body[data-course="cf"] p:not([class]) { max-width: none; }
+body[data-course="cf"] p { margin: 0 0 var(--space-sm); }
+body[data-course="cf"] img { display: inline-block; }
+body[data-course="cf"] h1, body[data-course="cf"] h2, body[data-course="cf"] h3 { max-width: none; letter-spacing: var(--tracking-display); color: var(--color-ink); }
+body[data-course="cf"] a { color: var(--color-ink); font-weight: 600; text-decoration-color: var(--color-rule); }
+body[data-course="cf"] a:hover { text-decoration-color: var(--color-accent); }
+body[data-course="cf"] mark { background: var(--mark-bg); color: var(--mark-ink); }
+body[data-course="cf"] ::selection { background: var(--color-accent-soft); color: var(--color-accent-soft-ink); }
+body[data-course="cf"] :focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; transition: none; }
+
+/* ---------- top bar: paper, one ink rule ---------- */
+body[data-course="cf"] .topbar { background: var(--color-paper-glass); color: var(--color-ink); box-shadow: inset 0 -1px 0 var(--color-ink); }
+body[data-course="cf"] .topbar .brand { color: var(--color-ink); font-weight: 700; letter-spacing: 0; }
+body[data-course="cf"] .topbar .brand .sub, body[data-course="cf"] .topbar label { color: var(--color-muted); }
+body[data-course="cf"] .topbar select, body[data-course="cf"] .topbar .tb {
+  background-color: var(--color-paper-2); color: var(--color-ink); border: 1px solid var(--color-rule); border-radius: 10px; font-weight: 600;
+}
+body[data-course="cf"] .topbar select:hover, body[data-course="cf"] .topbar .tb:hover { border-color: var(--color-ink); background-color: var(--color-paper); }
+body[data-course="cf"] .topbar .tb:active { background-color: var(--color-paper-3); }
+body[data-course="cf"] .topbar .tb[aria-pressed="true"], body[data-course="cf"] .topbar .tb[aria-expanded="true"] { background: var(--color-ink); color: var(--color-paper); border-color: var(--color-ink); }
+body[data-course="cf"] .topbar .tb kbd { color: var(--color-muted); border-color: var(--color-rule); }
+body[data-course="cf"] .progress span { width: 100%; transform-origin: 0 50%; transform: scaleX(0); transition: none; background: var(--color-accent); }
+
+/* ---------- chapter head: the number on its own line, one roman heading ---------- */
+body[data-course="cf"] .crumbs { color: var(--color-muted); font-size: var(--text-sm); }
+body[data-course="cf"] .crumbs a { color: var(--color-muted); font-weight: 400; }
+body[data-course="cf"] .ch-head { padding: var(--space-xs) 0 var(--space-lg); border-bottom: 1px solid var(--color-ink); margin-bottom: var(--space-lg); }
+body[data-course="cf"] .ch-head h1 { font-size: clamp(1.875rem, 2.2vw + 1rem, 2.75rem); line-height: 1.2; margin: var(--space-xs) 0 var(--space-sm); font-weight: 700; }
+body[data-course="cf"] .ch-head h1 .ch-no { display: block; font-size: var(--text-md); font-weight: 400; letter-spacing: 0; color: var(--color-muted); margin-bottom: var(--space-2xs); }
+body[data-course="cf"] .ch-meta { color: var(--color-muted); font-size: var(--text-sm); gap: var(--space-2xs) var(--space-md); }
+body[data-course="cf"] .ch-toc { background: var(--color-paper); border: 0; border-top: 1px solid var(--color-rule); border-radius: 0; box-shadow: none; padding: 0; }
+body[data-course="cf"] .ch-toc summary { color: var(--color-ink); }
+body[data-course="cf"] .ch-toc li a { color: var(--color-ink-2); font-weight: 400; border-radius: 0; border-bottom: 1px solid var(--color-rule-2); }
+body[data-course="cf"] .ch-toc li a:hover { background: var(--color-paper-2); color: var(--color-ink); }
+body[data-course="cf"] .ch-toc li span { color: var(--color-muted); font-family: var(--font-code); font-size: var(--text-sm); }
+
+/* ---------- sections ---------- */
+body[data-course="cf"] .sec h2 { font-size: clamp(1.5rem, 0.9vw + 1.1rem, 1.875rem); line-height: 1.3; padding-top: var(--space-md); border-top: 1px solid var(--color-ink); }
+body[data-course="cf"] .sec h2 .num { all: unset; }
+body[data-course="cf"] .sec h3 { font-size: var(--text-lg); line-height: 1.4; border-top-color: var(--color-rule); }
+body[data-course="cf"] table { background: var(--color-paper); border-top: 1px solid var(--color-ink); }
+body[data-course="cf"] th, body[data-course="cf"] td { border: 0; border-bottom: 1px solid var(--color-rule); }
+body[data-course="cf"] th { background: var(--color-paper); color: var(--color-ink); font-weight: 600; font-size: var(--text-sm); }
+body[data-course="cf"] :not(pre) > code { background: var(--color-paper-2); border-color: var(--color-rule); }
+
+/* ---------- code and its output: one printed block ---------- */
+body[data-course="cf"] .code { background: var(--color-paper-2); border: 1px solid var(--color-rule); border-radius: var(--radius-card); }
+body[data-course="cf"] .code pre { font-family: var(--font-code); font-size: 14px; color: var(--code-plain); }
+body[data-course="cf"] .code .lang { background: var(--color-paper); color: var(--color-muted); border: 1px solid var(--color-rule); border-radius: var(--radius-pill); font: 600 12px/18px var(--font-read); letter-spacing: 0; }
+body[data-course="cf"] .code .copy { background: var(--color-paper); color: var(--color-ink); border: 1px solid var(--color-rule); border-radius: 10px; font-family: var(--font-read); opacity: 1; }
+body[data-course="cf"] .code .copy:hover { border-color: var(--color-ink); }
+body[data-course="cf"] .code .copy:active { background: var(--color-paper-3); }
+body[data-course="cf"] .code .run:disabled { background: var(--color-paper-3); color: var(--color-muted); border-color: var(--color-rule); cursor: not-allowed; opacity: 1; }
+body[data-course="cf"] .out { background: var(--color-paper); border: 1px solid var(--color-rule); border-top: 1px dashed var(--color-rule); color: var(--color-ink); font-family: var(--font-code); }
+body[data-course="cf"] .out[data-title]::before { font: 400 12px var(--font-read); letter-spacing: 0; color: var(--color-muted); }
+body[data-course="cf"] .out.err { color: var(--color-error); }
+body[data-course="cf"] .code .c, body[data-course="cf"] .code .c1, body[data-course="cf"] .code .cm { color: var(--code-comment); font-style: normal; }
+body[data-course="cf"] .code .cp, body[data-course="cf"] .code .cpf { color: var(--code-comment); font-style: normal; }
+body[data-course="cf"] .code .k, body[data-course="cf"] .code .kr, body[data-course="cf"] .code .kc, body[data-course="cf"] .code .kd, body[data-course="cf"] .code .kn,
+body[data-course="cf"] .code .kt { color: var(--code-kw); font-weight: 600; }
+body[data-course="cf"] .code .s, body[data-course="cf"] .code .s1, body[data-course="cf"] .code .s2, body[data-course="cf"] .code .sc, body[data-course="cf"] .code .dl, body[data-course="cf"] .code .se { color: var(--code-str); }
+body[data-course="cf"] .code .m, body[data-course="cf"] .code .mi, body[data-course="cf"] .code .mf, body[data-course="cf"] .code .mh { color: var(--code-num); font-weight: 600; }
+body[data-course="cf"] .code .o, body[data-course="cf"] .code .ow, body[data-course="cf"] .code .p { color: var(--code-plain); }
+body[data-course="cf"] .code .nf, body[data-course="cf"] .code .nb, body[data-course="cf"] .code .fm, body[data-course="cf"] .code .na, body[data-course="cf"] .code .nc, body[data-course="cf"] .code .nn { color: var(--code-plain); font-weight: 600; }
+
+/* ---------- boxes: wells with a hairline, the label tells them apart ---------- */
+body[data-course="cf"] .box { background: var(--color-paper-2); border: 1px solid var(--color-rule); border-left-width: 1px; border-radius: var(--radius-card); box-shadow: none; }
+body[data-course="cf"] .box .tag { background: var(--color-paper); color: var(--color-ink); box-shadow: inset 0 0 0 1px var(--color-rule); border-radius: var(--radius-pill); font-weight: 600; letter-spacing: 0; }
+body[data-course="cf"] .box.key .tag, body[data-course="cf"] .box.exam .tag { background: var(--color-ink); color: var(--color-paper); box-shadow: none; }
+body[data-course="cf"] .box.fin .tag { background: var(--color-accent-soft); color: var(--color-accent-soft-ink); box-shadow: none; }
+body[data-course="cf"] .box.warn { border-color: var(--color-ink); }
+body[data-course="cf"] .box.paste .copy { background: var(--color-paper); color: var(--color-ink); border: 1px solid var(--color-rule); }
+body[data-course="cf"] .box.paste .copy:hover { background: var(--color-ink); color: var(--color-paper); }
+body[data-course="cf"] .sol .ans, body[data-course="cf"] .sol { border-left-width: 1px; }
+
+/* ---------- pager and footer ---------- */
+body[data-course="cf"] .pager a { background: var(--color-paper); border: 1px solid var(--color-rule); box-shadow: none; color: var(--color-ink); }
+body[data-course="cf"] .pager a:hover { border-color: var(--color-ink); color: var(--color-ink); }
+body[data-course="cf"] .pager a:active { background: var(--color-paper-2); }
+body[data-course="cf"] .pager a small { letter-spacing: 0; color: var(--color-muted); font-weight: 400; }
+body[data-course="cf"] .site-foot { border-top: 1px solid var(--color-ink); background: var(--color-paper); color: var(--color-muted); }
+
+
+/* ---------- sections lie flat on the paper; the ink rule on each h2 parts them ---------- */
+body[data-course="cf"] .ch-intro, body[data-course="cf"] .sec { background: var(--color-paper); border: 0; border-radius: 0; box-shadow: none; padding: 0; margin: 0 0 var(--space-2xl); }
+body[data-course="cf"] .ch-intro { padding: var(--space-md) var(--space-lg); background: var(--color-paper-2); border: 1px solid var(--color-rule); border-radius: var(--radius-card); }
+
+/* ---------- controls that sat on the old dark bar ---------- */
+body[data-course="cf"] .mode { background: var(--color-paper-2); border: 1px solid var(--color-rule); }
+body[data-course="cf"] .mode a { color: var(--color-muted); font-weight: 600; }
+body[data-course="cf"] .mode a.on { background: var(--color-ink); color: var(--color-paper); }
+body[data-course="cf"] .mode a:not(.on):hover { color: var(--color-ink); background: var(--color-paper); }
+body[data-course="cf"] .rd-float, body[data-course="cf"] .hl-bar, body[data-course="cf"] .hl-pop { background: var(--color-ink); color: var(--color-paper); box-shadow: var(--shadow-card); }
+body[data-course="cf"] .rd-float:hover { background: var(--color-ink-2); }
+body[data-course="cf"] .rd-float:active { background: var(--color-muted); }
+body[data-course="cf"] .hl-bar button, body[data-course="cf"] .hl-pop-row button { color: var(--color-paper); }
+body[data-course="cf"] .hl-bar button:hover, body[data-course="cf"] .hl-pop-row button:hover { background: var(--color-ink-2); }
+body[data-course="cf"] .hl-bar .sep, body[data-course="cf"] .hl-pop-row .sep { background: var(--color-muted); }
+body[data-course="cf"] .dot { border-color: var(--color-paper); }
+body[data-course="cf"] .rd-top { background: var(--color-paper); border-color: var(--color-rule); color: var(--color-ink); box-shadow: none; }
+body[data-course="cf"] .rd-weak[aria-pressed="true"], body[data-course="cf"] .ex-links button[aria-pressed="true"] { background: var(--color-ink); border-color: var(--color-ink); color: var(--color-paper); }
+body[data-course="cf"] .ex-start, body[data-course="cf"] .nt-save, body[data-course="cf"] .hero-actions a.primary, body[data-course="cf"] .hl-pop-row .ok, body[data-course="cf"] .code .run {
+  background: var(--color-ink); border-color: var(--color-ink); color: var(--color-paper);
+}
+body[data-course="cf"] .ex-start:hover, body[data-course="cf"] .nt-save:hover, body[data-course="cf"] .hero-actions a.primary:hover, body[data-course="cf"] .code .run:hover { background: var(--color-ink-2); }
+body[data-course="cf"] .ex-start:active, body[data-course="cf"] .nt-save:active, body[data-course="cf"] .hero-actions a.primary:active, body[data-course="cf"] .code .run:active { background: var(--color-muted); }
+body[data-course="cf"] .ex-verdict button.on { background: var(--color-accent-soft); border-color: var(--color-accent); color: var(--color-accent-soft-ink); }
+body[data-course="cf"] .rfig, body[data-course="cf"] .webr-plot { background: var(--color-paper); }
+
+
+/* ---------- home ---------- */
+body[data-course="cf"] .hero h1 { font-size: clamp(2.25rem, 3vw + 1rem, 3.5rem); line-height: 1.15; }
+body[data-course="cf"] .hero .lead { color: var(--color-ink-2); }
+body[data-course="cf"] .stats li { background: var(--color-paper); border-color: var(--color-rule); box-shadow: none; }
+body[data-course="cf"] .card { background: var(--color-paper); border-color: var(--color-rule); box-shadow: none; transition: border-color var(--dur-micro) var(--ease-out); }
+body[data-course="cf"] .card:hover { border-color: var(--color-ink); transform: none; box-shadow: none; }
+body[data-course="cf"] .card .no { color: var(--color-muted); font-weight: 400; letter-spacing: 0; font-size: var(--text-sm); }
+body[data-course="cf"] .card h3, body[data-course="cf"] .card b { color: var(--color-ink); letter-spacing: 0; }
+
+
+/* the shared file colours code again in dark mode; take it back to the tokens */
+:root[data-theme="dark"] body[data-course="cf"] .code .c, :root[data-theme="dark"] body[data-course="cf"] .code .c1, :root[data-theme="dark"] body[data-course="cf"] .code .cm,
+:root[data-theme="dark"] body[data-course="cf"] .code .cp, :root[data-theme="dark"] body[data-course="cf"] .code .cpf { color: var(--code-comment); }
+:root[data-theme="dark"] body[data-course="cf"] .code .k, :root[data-theme="dark"] body[data-course="cf"] .code .kr, :root[data-theme="dark"] body[data-course="cf"] .code .kc,
+:root[data-theme="dark"] body[data-course="cf"] .code .kd, :root[data-theme="dark"] body[data-course="cf"] .code .kt { color: var(--code-kw); }
+:root[data-theme="dark"] body[data-course="cf"] .code .na, :root[data-theme="dark"] body[data-course="cf"] .code .nc, :root[data-theme="dark"] body[data-course="cf"] .code .nf,
+:root[data-theme="dark"] body[data-course="cf"] .code .nb, :root[data-theme="dark"] body[data-course="cf"] .code .o, :root[data-theme="dark"] body[data-course="cf"] .code .ow { color: var(--code-plain); }
+:root[data-theme="dark"] body[data-course="cf"] .code .s, :root[data-theme="dark"] body[data-course="cf"] .code .s1, :root[data-theme="dark"] body[data-course="cf"] .code .s2,
+:root[data-theme="dark"] body[data-course="cf"] .code .sc, :root[data-theme="dark"] body[data-course="cf"] .code .dl { color: var(--code-str); }
+:root[data-theme="dark"] body[data-course="cf"] .code .m, :root[data-theme="dark"] body[data-course="cf"] .code .mi, :root[data-theme="dark"] body[data-course="cf"] .code .mf { color: var(--code-num); }
+:root[data-theme="dark"] body[data-course="cf"] mark.hl-y, :root[data-theme="dark"] body[data-course="cf"] mark.hl-g { color: var(--color-ink); }
+
+
+/* ---------- photographs: full measure, hairline frame, credit underneath ---------- */
+body[data-course="cf"] figure.photo { margin: var(--space-md) 0 var(--space-lg); }
+body[data-course="cf"] figure.photo img { display: block; width: 100%; height: auto; border: 1px solid var(--color-rule); border-radius: var(--radius-card); background: var(--color-paper-2); }
+body[data-course="cf"] figure.photo figcaption { margin-top: var(--space-xs); font-size: var(--text-sm); line-height: 1.7; color: var(--color-muted); }
+body[data-course="cf"] figure.photo figcaption a { color: var(--color-muted); font-weight: 400; }
+
+@media (prefers-reduced-motion: reduce) {
+  body[data-course="cf"] * { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}

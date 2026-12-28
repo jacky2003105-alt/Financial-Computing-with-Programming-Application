@@ -4,13 +4,13 @@
 <meta name="color-scheme" content="light dark">
 <script>try{var t=localStorage.getItem('notes:theme')||(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <link rel="stylesheet" href="assets/katex/katex.min.css">
-<link rel="stylesheet" href="assets/style.css?v=ffd5af7f">
-
+<link rel="stylesheet" href="assets/style.css?v=3a85c306">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap"><link rel="stylesheet" href="assets/cf.css?v=57d648de">
 </head><body data-page="ch09" data-mode="course" data-course="cf" data-key="cf">
 <a class="skip" href="#main">跳到主要內容</a>
 <header class="topbar"><a class="brand" href="index.html" aria-label="金融程式計算：C++｜課程筆記首頁"><span>金融程式計算：C++</span><span class="sub">｜課程筆記</span></a>
 <div class="pickers"><nav class="mode" aria-label="切換課程或作業"><a href="ch01.html" data-mode="course" class=on>課程</a><a href="hw01.html" data-mode="hw">作業</a></nav><label for="unitSelect">選擇單元</label><select id="unitSelect" aria-label="選擇單元"><option value="index.html">首頁：課程介紹與使用說明</option><option value="exam.html">工具：測驗模式</option><option value="notes.html">工具：我的重點與筆記</option><option value="ch01.html">第 1 章　C++ 簡介與第一支程式</option><option value="ch02.html">第 2 章　資料型態、變數與記憶體</option><option value="ch03.html">第 3 章　陣列、指標與字串</option><option value="ch04.html">第 4 章　表達式、運算子與流程控制</option><option value="ch05.html">第 5 章　函數</option><option value="ch06.html">第 6 章　命名空間、預處理與記憶體管理</option><option value="ch07.html">第 7 章　類別 class（一）：封裝、建構與物件的一生</option><option value="ch08.html">第 8 章　類別 class（二）：繼承、多型與設計模式</option><option value="ch09.html" selected>第 9 章　模板與泛型</option><option value="ch10.html">第 10 章　課程總結：從語法到量化程式庫</option></select></div></header>
-<main class="wrap" id="main"><nav class="crumbs" aria-label="目前位置"><a href="index.html">首頁</a><span class="sep">›</span><span>課程筆記</span><span class="sep">›</span><span>第 9 章</span></nav><header class="ch-head"><p class=eyebrow>第 9 章</p><h1>模板與泛型</h1><p class="ch-meta"><span>8 節</span><span>Concept Check 11 題</span><span>閱讀約 44 分鐘</span></p><details class="ch-toc"><summary>本章目錄（8 節）</summary><ol><li><a href="#s9-1"><span>9.1</span>為什麼需要模板</a></li><li><a href="#s9-2"><span>9.2</span>函數模板</a></li><li><a href="#s9-3"><span>9.3</span>類別模板</a></li><li><a href="#s9-4"><span>9.4</span>typename、成員函數模板與別名</a></li><li><a href="#s9-5"><span>9.5</span>模板的編譯：為什麼放在標頭檔</a></li><li><a href="#s9-6"><span>9.6</span>可變參數模板與模板模板參數</a></li><li><a href="#s9-7"><span>9.7</span>綜合範例：泛型的數值工具</a></li><li><a href="#s9-8"><span>9.8</span>本章小結</a></li></ol></details></header>
+<main class="wrap" id="main"><nav class="crumbs" aria-label="目前位置"><a href="index.html">首頁</a><span class="sep">›</span><span>課程筆記</span><span class="sep">›</span><span>第 9 章</span></nav><header class="ch-head"><h1><span class=ch-no>第 9 章</span>模板與泛型</h1><p class="ch-meta"><span>8 節</span><span>Concept Check 14 題</span><span>閱讀約 69 分鐘</span></p><details class="ch-toc"><summary>本章目錄（8 節）</summary><ol><li><a href="#s9-1"><span>9.1</span>為什麼需要模板</a></li><li><a href="#s9-2"><span>9.2</span>函數模板</a></li><li><a href="#s9-3"><span>9.3</span>類別模板</a></li><li><a href="#s9-4"><span>9.4</span>typename、成員函數模板與別名</a></li><li><a href="#s9-5"><span>9.5</span>模板的編譯：為什麼放在標頭檔</a></li><li><a href="#s9-6"><span>9.6</span>可變參數模板與模板模板參數</a></li><li><a href="#s9-7"><span>9.7</span>綜合範例：泛型的數值工具</a></li><li><a href="#s9-8"><span>9.8</span>本章小結</a></li></ol></details></header>
 <div class="ch-intro"><p>這一章對應講義七：<strong><span class="gl" tabindex="0" role="button" data-g="模板">模板</span></strong>（template）與<strong>泛型程式設計</strong>。你其實已經用了很久——<code>std::vector&lt;double&gt;</code>、<code>std::shared_ptr&lt;Bond&gt;</code>、<code>std::sort</code> 都是模板。老師的說法：就算自己不常寫模板，要讀懂 <span class="gl" tabindex="0" role="button" data-g="QuantLib">QuantLib</span>、<span class="gl" tabindex="0" role="button" data-g="標準程式庫">標準程式庫</span>這種大型程式庫，模板是繞不過去的。本章從函數模板、類別模板開始，接著是 <code>typename</code>、<span class="gl" tabindex="0" role="button" data-g="成員函數">成員函數</span>模板、模板的<span class="gl" tabindex="0" role="button" data-g="實例化">實例化</span>與分離<span class="gl" tabindex="0" role="button" data-g="編譯">編譯</span>、別名、特化，最後是可變參數模板與模板模板參數。</p></div><section class="sec" id="s9-1" data-label="9.1 為什麼需要模板"><h2><span class="num">9.1</span>為什麼需要模板</h2><h3 id="s9-1-1">同一段邏輯，不同的型態</h3>
 <p><a class="xref" href="ch05.html">第 5 章</a>的<span class="gl" tabindex="0" role="button" data-g="函數">函數</span><span class="gl" tabindex="0" role="button" data-g="重載">重載</span>可以讓 <code>max(int, int)</code>、<code>max(double, double)</code> 共用一個名字，但每個版本都要<strong>重寫一次</strong>，邏輯完全一樣：</p>
 <div class="code"><button class="copy" type="button" aria-label="複製程式碼">複製</button><span class="lang">C++</span><pre><code><span class="kt">int</span><span class="w">    </span><span class="nf">max_of</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">b</span><span class="p">)</span><span class="w">       </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">b</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
@@ -41,7 +41,7 @@ MSFT</code></pre>
 <li>呼叫 <code>max_of(3, 7)</code> 時，<span class="gl" tabindex="0" role="button" data-g="編譯器">編譯器</span>從引數推論出 <code>T = int</code>，再用 int 代入藍圖，<strong>產生</strong>一個真正的 <code>int max_of(const int&amp;, const int&amp;)</code>——這個過程叫<strong>實例化</strong>（instantiation）。</li>
 <li>一切都發生在<strong>編譯期</strong>：執行時就跟手寫的函數一模一樣，沒有額外成本。</li>
 </ul>
-<p>老師在第 8 堂的說明：</p>
+<p>老師在第 9 堂（11/25）的說明：</p>
 <ul>
 <li><strong>為什麼一定要學模板</strong>：新的 C++ 開源程式庫（包括 QuantLib）用模板的比重越來越高，標準程式庫本身也是用模板寫的；看不懂模板，就看不懂它們的原始碼，也不知道範例為什麼要那樣設定。</li>
 <li><strong>模板本身不是類別</strong>：<code>std::vector</code> 是類別模板，要寫成 <code>std::vector&lt;float&gt;</code>、給了具體型態之後，才「套出」一個真正的類別，才能拿來產生<span class="gl" tabindex="0" role="button" data-g="物件">物件</span>。這點和<span class="gl" tabindex="0" role="button" data-g="抽象類別">抽象類別</span>有點像——抽象類別也不能直接產生物件，只是原因不同（抽象類別是拿來被<span class="gl" tabindex="0" role="button" data-g="繼承">繼承</span>的）。</li>
@@ -190,7 +190,7 @@ main.cpp:5:15: note:   deduced conflicting types for parameter ‘T’ (‘int�
 <li>引數必須是<strong>常數<span class="gl" tabindex="0" role="button" data-g="表達式">表達式</span></strong>——模板在編譯期實例化，執行期才知道的<span class="gl" tabindex="0" role="button" data-g="變數">變數</span>不能用。</li>
 <li><code>std::array&lt;double, 5&gt;</code> 的 5 就是非型態模板參數。</li>
 </ul>
-<p>老師在第 8 堂舉的兩個例子：</p>
+<p>老師在第 9 堂（11/25）舉的兩個例子：</p>
 <div class="code"><button class="copy" type="button" aria-label="複製程式碼">複製</button><span class="lang">C++</span><pre><code><span class="k">template</span><span class="w"> </span><span class="o">&lt;</span><span class="kt">unsigned</span><span class="w"> </span><span class="n">N</span><span class="p">,</span><span class="w"> </span><span class="kt">unsigned</span><span class="w"> </span><span class="n">M</span><span class="o">&gt;</span>
 <span class="kt">int</span><span class="w"> </span><span class="n">compare</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="p">(</span><span class="o">&amp;</span><span class="n">p1</span><span class="p">)[</span><span class="n">N</span><span class="p">],</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="p">(</span><span class="o">&amp;</span><span class="n">p2</span><span class="p">)[</span><span class="n">M</span><span class="p">])</span><span class="w"> </span><span class="p">{</span><span class="w">   </span><span class="c1">// p1、p2 是「整個字元陣列」的參考</span>
 <span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">strcmp</span><span class="p">(</span><span class="n">p1</span><span class="p">,</span><span class="w"> </span><span class="n">p2</span><span class="p">);</span>
@@ -201,6 +201,7 @@ main.cpp:5:15: note:   deduced conflicting types for parameter ‘T’ (‘int�
 <li>傳<strong>整個<span class="gl" tabindex="0" role="button" data-g="陣列">陣列</span>的<span class="gl" tabindex="0" role="button" data-g="參考">參考</span></strong>，字串再長也不必複製，效率高；但陣列參考的長度必須寫對，事先又不知道外面會傳多長的字串——交給模板在編譯期推論就解決了。也可以自己寫 <code>compare&lt;3, 4&gt;(&quot;hi&quot;, &quot;mom&quot;)</code>，但寫錯（例如 <code>&lt;2, 4&gt;</code>）就編譯失敗。</li>
 <li><strong>在函數裡用區域變數當非型態模板引數會錯</strong>：<code>int a = 5;</code> 是執行到那一行才建立的，編譯期還不知道它的值。<code>static</code>、全域變數、<code>constexpr</code> 常數、字串常量可以，因為它們在編譯期就固定了（對應 6.3 的全域／靜態儲存區與常數儲存區）。</li>
 </ul>
+<div class="box teacher"><span class="tag">老師上課怎麼說</span><strong class="bt">非型態參數的複習（12/23 上課）</strong><p>老師用標準程式庫的 <code>std::array&lt;double, 12&gt;</code> 舉例：<code>double</code> 是型態參數，<code>12</code> 是非型態參數，代表陣列大小（例如 12 個月的現金流量）。他提醒，雖然看起來是傳一個「值」進去，編譯器其實還是在意這個值的型態；而且因為模板要在編譯期實例化，能當非型態參數的只有編譯期就能確定的東西：整數、列舉（建議用比較安全的 <code>enum class</code>）、符合規定的<span class="gl" tabindex="0" role="button" data-g="指標">指標</span>等。<code>constexpr</code> 的用途也是一樣：放在運算式前面，就是要求編譯器在編譯期把結果算出來、確定下來。</p></div>
 <h3 id="s9-2-4">函數模板的全特化</h3>
 <p>某個特定型態需要不同的做法時，可以提供<strong>特化版本</strong>：</p>
 <div class="code"><button class="copy" type="button" aria-label="複製程式碼">複製</button><span class="lang">C++</span><pre><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iostream&gt;</span>
@@ -233,7 +234,129 @@ main.cpp:5:15: note:   deduced conflicting types for parameter ‘T’ (‘int�
 <li>介面不變（使用者還是呼叫 <code>is_equal</code>），只是特定型態走特別的實作。</li>
 <li><strong>函數模板只能全特化，不能局部特化</strong>；需要類似效果時改用重載。</li>
 </ul>
-<h3 id="s9-2-5">注意事項</h3>
+<h3 id="s9-2-5">特化、重載與重載解析（12/23 上課）</h3>
+<div class="box teacher"><span class="tag">老師上課怎麼說</span><strong class="bt">先泛化，再特化</strong><p>老師說，寫模板本來是為了「泛化」，讓程式不限定某一種型態；但實務上總會遇到少數幾種型態要特別處理，其他型態照原本的通用寫法走，這就是<strong>特化</strong>。幾個規則：
+- 一定要先有<strong>主要模板</strong>（primary template），才能針對它做特化。
+- 特化的寫法開頭一定是 <code>template &lt;&gt;</code>，角括號裡是空的，因為所有模板參數都在後面具體寫出來了。
+- <strong>函數模板只支援完整特化</strong>：有兩個型態參數，就兩個都要寫成具體型態，不能一個固定、一個留著。類別模板則兩種都可以（<a class="xref" href="#s9-3">9.3 節</a>）。
+- 函數模板想要「部分特化」的效果時，改寫成另一個同名的函數模板，也就是<strong>函數模板的重載</strong>。</p></div>
+<p>同名的版本一多，編譯器要做<strong>重載解析</strong>：先列出所有能用的候選，再挑「最符合」的那一個；有兩個一樣好、分不出來時，就是編譯錯誤。老師用下面這個例子，請大家回去仔細看每一行選到哪個版本：</p>
+<div class="code"><button class="copy" type="button" aria-label="複製程式碼">複製</button><span class="lang">C++</span><pre><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iostream&gt;</span>
+
+<span class="k">template</span><span class="w"> </span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span><span class="w">                       </span><span class="c1">// 主要模板</span>
+<span class="kt">void</span><span class="w"> </span><span class="n">print</span><span class="p">(</span><span class="n">T</span><span class="w"> </span><span class="n">x</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"主要模板："</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+
+<span class="k">template</span><span class="w"> </span><span class="o">&lt;&gt;</span><span class="w">                                 </span><span class="c1">// 完整特化：T = int</span>
+<span class="kt">void</span><span class="w"> </span><span class="n">print</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">x</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"int 完整特化："</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="n">print</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">x</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"普通函數："</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span><span class="w"> </span><span class="p">}</span><span class="w">   </span><span class="c1">// 普通函數（重載）</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="n">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">print</span><span class="p">(</span><span class="mi">100</span><span class="p">);</span><span class="w">         </span><span class="c1">// 普通函數和模板都能接 int；一樣完全相符時，優先選普通函數</span>
+<span class="w">    </span><span class="n">print</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;</span><span class="p">(</span><span class="mi">100</span><span class="p">);</span><span class="w">    </span><span class="c1">// 明確寫出 &lt;int&gt;：只考慮模板，用到 int 的完整特化</span>
+<span class="w">    </span><span class="n">print</span><span class="p">(</span><span class="mf">3.14</span><span class="p">);</span><span class="w">        </span><span class="c1">// 普通函數要把 double 轉成 int，模板推論 T = double 完全相符：選模板</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<pre class="out" data-title="執行結果"><code>普通函數：100
+int 完整特化：100
+主要模板：3.14</code></pre>
+<ul>
+<li><code>print(100)</code>：普通函數 <code>print(int)</code> 型態完全相符（exact match），不需要實例化任何模板，直接選它。老師補充，模板是「用到才實例化」，<span class="gl" tabindex="0" role="button" data-g="標頭檔">標頭檔</span>裡就算有一百個模板，沒用到的都不會產生程式碼。</li>
+<li><code>print&lt;int&gt;(100)</code>：角括號明確指定要用模板，候選只剩模板；T = int 剛好有完整特化，就用特化版本。</li>
+<li><code>print(3.14)</code>：普通函數也能接，但要先把 double 轉成 int；模板推論 T = double 不用轉，比較好，所以選主要模板。</li>
+</ul>
+<p>函數模板不能部分特化，想替所有 <code>std::complex&lt;T&gt;</code> 寫專用版本時，要寫成重載：</p>
+<div class="code"><button class="copy" type="button" aria-label="複製程式碼">複製</button><span class="lang">C++</span><pre><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;complex&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iostream&gt;</span>
+
+<span class="k">template</span><span class="w"> </span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span>
+<span class="kt">void</span><span class="w"> </span><span class="n">show</span><span class="p">(</span><span class="n">T</span><span class="w"> </span><span class="n">x</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"一般版本 "</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+
+<span class="k">template</span><span class="w"> </span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span>
+<span class="kt">void</span><span class="w"> </span><span class="n">show</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">complex</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;</span><span class="w"> </span><span class="n">z</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">              </span><span class="c1">// 另一個同名的函數模板（重載），不是部分特化</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"複數版本 "</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">z</span><span class="p">.</span><span class="n">real</span><span class="p">()</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">" + "</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">z</span><span class="p">.</span><span class="n">imag</span><span class="p">()</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"i</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="c1">// template &lt;typename T&gt;</span>
+<span class="c1">// void show&lt;std::complex&lt;T&gt;&gt;(std::complex&lt;T&gt; z);   // 錯誤：函數模板不能部分特化</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="n">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">complex</span><span class="o">&lt;</span><span class="kt">float</span><span class="o">&gt;</span><span class="w"> </span><span class="n">z1</span><span class="p">(</span><span class="mf">3.0f</span><span class="p">,</span><span class="w"> </span><span class="mf">4.0f</span><span class="p">);</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">complex</span><span class="o">&lt;</span><span class="kt">double</span><span class="o">&gt;</span><span class="w"> </span><span class="n">z2</span><span class="p">(</span><span class="mf">5.0</span><span class="p">,</span><span class="w"> </span><span class="mf">12.0</span><span class="p">);</span>
+<span class="w">    </span><span class="n">show</span><span class="p">(</span><span class="mf">1.5</span><span class="p">);</span><span class="w">          </span><span class="c1">// 只有一般版本符合</span>
+<span class="w">    </span><span class="n">show</span><span class="p">(</span><span class="n">z1</span><span class="p">);</span><span class="w">           </span><span class="c1">// 兩個都符合，複數版本比較「特殊」，部分排序選它</span>
+<span class="w">    </span><span class="n">show</span><span class="p">(</span><span class="n">z2</span><span class="p">);</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<pre class="out" data-title="執行結果"><code>一般版本 1.5
+複數版本 3 + 4i
+複數版本 5 + 12i</code></pre>
+<ul>
+<li>註解掉的那段就是老師示範的錯誤寫法：<code>show&lt;std::complex&lt;T&gt;&gt;</code> 裡的 T 還沒決定，等於只特化了一部分，函數模板不允許。</li>
+<li><code>z1</code> 是 <code>std::complex&lt;float&gt;</code>，<code>z2</code> 是 <code>std::complex&lt;double&gt;</code>（<span class="gl" tabindex="0" role="button" data-g="字面值">字面值</span> 5.0 預設是 double），兩者是不同的型態。兩個模板都能接時，編譯器用<strong>函數模板的部分排序</strong>（partial ordering）判斷哪一個比較特殊，選比較特殊的那個。函數模板「不能部分特化」，但「可以部分排序」。</li>
+<li>老師的實務建議：不同型態共用同一套演算法，用模板；某些型態需要不同的實作，<strong>優先考慮函數重載</strong>；只有程式庫（例如 QuantLib）已經提供主要模板、你又有特殊需求時，才把它 include 進來寫自己的特化。</li>
+</ul>
+<h3 id="s9-2-6">if constexpr、assert 與 static_assert（12/23 上課）</h3>
+<div class="code"><button class="copy" type="button" aria-label="複製程式碼">複製</button><span class="lang">C++</span><pre><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;cassert&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iostream&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;type_traits&gt;</span>
+
+<span class="k">template</span><span class="w"> </span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span>
+<span class="n">T</span><span class="w"> </span><span class="n">safe_div</span><span class="p">(</span><span class="n">T</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">T</span><span class="w"> </span><span class="n">b</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">static_assert</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">is_floating_point_v</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;</span><span class="p">,</span><span class="w"> </span><span class="s">"safe_div 只接受浮點數：整數除法會捨去小數"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">assert</span><span class="p">(</span><span class="n">b</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="s">"分母不能是 0"</span><span class="p">);</span><span class="w">            </span><span class="c1">// 執行期檢查：定義 NDEBUG 時整行消失</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">b</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="k">template</span><span class="w"> </span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span>
+<span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">kind</span><span class="p">(</span><span class="n">T</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="k">constexpr</span><span class="w"> </span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">is_integral_v</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="s">"整數"</span><span class="p">;</span><span class="w">      </span><span class="c1">// 編譯期就決定走哪一支</span>
+<span class="w">    </span><span class="k">else</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="s">"非整數"</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="n">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">safe_div</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span><span class="w"> </span><span class="mf">4.0</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">" "</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">kind</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">" "</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">kind</span><span class="p">(</span><span class="mf">2.5</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span>
+<span class="w">    </span><span class="c1">// safe_div(1, 4);   // 編譯失敗：static_assert 的訊息會出現在錯誤訊息裡</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<pre class="out" data-title="執行結果"><code>0.25 整數 非整數</code></pre>
+<table>
+<thead>
+<tr>
+<th></th>
+<th><code>assert</code></th>
+<th><code>static_assert</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>是什麼</td>
+<td>前置處理器的巨集（<code>#include &lt;cassert&gt;</code>）</td>
+<td>C++ 語言本身的一部分（C++11 起）</td>
+</tr>
+<tr>
+<td>什麼時候檢查</td>
+<td>執行期</td>
+<td>編譯期</td>
+</tr>
+<tr>
+<td>條件不成立</td>
+<td>程式中止，印出條件和檔名、行號</td>
+<td>編譯失敗，印出你寫的訊息</td>
+</tr>
+<tr>
+<td>能不能關掉</td>
+<td>能：定義 <code>NDEBUG</code> 後全部不檢查</td>
+<td>不能</td>
+</tr>
+</tbody>
+</table>
+<div class="box teacher"><span class="tag">老師上課怎麼說</span><strong class="bt">為什麼要用 assert（12/23 上課）</strong><p><code>if constexpr</code> 是比較新的寫法：一般的 if 在執行期才判斷，<code>if constexpr</code> 要求在編譯期就決定走哪一支，配合模板很好用。</p>
+<p>老師建議寫程式時不要一路悶著頭寫到底，中間要有檢查的步驟，<code>assert</code> 就是做這件事：給一個條件，成立才放行。他分享過一次經驗：學生用 print 把數字印出來檢查，上線前因為不能再印訊息，就把那些 print 刪掉，結果其中一段檢查也被刪掉，出了問題很難找。用 assert 的話，開發時（debug 模式）照常檢查，要發布時定義 <code>NDEBUG</code>，就能一次把所有檢查關掉，不用動到程式碼。<code>static_assert</code> 則在編譯期就把問題擋下來；第二個參數是錯誤訊息，要寫清楚條件不成立的原因。C++17 起這個訊息可以省略，但老師覺得還是要寫。</p></div>
+<h3 id="s9-2-7">注意事項</h3>
 <p>老師講義列出的幾點：</p>
 <ul>
 <li><strong>錯誤要到實例化時才發現</strong>：模板定義時編譯器只能檢查語法；用某個型態實例化時，才會發現「這個型態不支援 <code>&lt;</code>」之類的錯誤，而且錯誤訊息往往又長又難讀——從第一行看起，找「required from here」指出的呼叫位置。</li>
@@ -266,7 +389,7 @@ In file included from /usr/include/c++/13/bits/stl_algobase.h:67,
 <ul>
 <li><strong>不要過度泛化</strong>：不是所有型態都有合理的 <code>==</code>、<code>&lt;</code>。</li>
 <li><strong>程式碼膨脹</strong>：每種型態都會產生一份程式碼，濫用會讓執行檔變大、編譯變慢。</li>
-<li>放在<span class="gl" tabindex="0" role="button" data-g="標頭檔">標頭檔</span>的函數模板可以加 <code>inline</code>（寫在 template 之後：<code>template &lt;typename T&gt; inline T f(...)</code>），或 <code>constexpr</code> 允許編譯期求值。</li>
+<li>放在標頭檔的函數模板可以加 <code>inline</code>（寫在 template 之後：<code>template &lt;typename T&gt; inline T f(...)</code>），或 <code>constexpr</code> 允許編譯期求值。</li>
 </ul><section class="cc" id="cc-s9-2"><h3 class="cc-h">Concept Check：9.2 函數模板</h3><p class="cc-note">自編練習題（選擇、填空、預測輸出、找錯、寫程式），不是老師出的題目。寫程式題的參考答案都實際編譯執行過。</p><article class="q" id="q-s9-2-1" data-key="A" data-label="9.2 函數模板 Q1"><div class="q-meta"><h4><a href="#q-s9-2-1">Q1</a></h4><span class="q-kind">選擇｜中</span><span class="q-title">推論失敗</span></div><div class="q-text"><p><code>template &lt;typename T&gt; T mul(T a, T b);</code> 之下，<code>mul(2, 1.5)</code> 為什麼無法編譯？</p></div><ol class="opts"><li data-k="A"><b>(A)</b><span>兩個引數推論出的 T 不一致</span></li><li data-k="B"><b>(B)</b><span>模板函數的參數不能直接傳字面值</span></li><li data-k="C"><b>(C)</b><span>mul 這個名稱是 C++ 的保留字</span></li><li data-k="D"><b>(D)</b><span>呼叫模板函數時一定要寫出角括號</span></li></ol><button class="toggle" type="button" aria-expanded="false">顯示解答</button><div class="sol" hidden><div class="ans"><strong>答案 (A)</strong><p>兩個引數推論出的 T 不一致</p></div><div class="why"><p class="sh">解析</p><p>第一個引數推論出 T = int、第二個推論出 T = double，同一個 T 不能同時是兩種型態。可以寫 mul<double>(2, 1.5)，或把模板改成兩個型態參數。</p></div></div></article><article class="q" id="q-s9-2-2" data-label="9.2 函數模板 Q2"><div class="q-meta"><h4><a href="#q-s9-2-2">Q2</a></h4><span class="q-kind">預測輸出｜中</span><span class="q-title">非型態參數</span></div><div class="q-text"><p>下面程式印出什麼？</p>
 <div class="code"><button class="copy" type="button" aria-label="複製程式碼">複製</button><span class="lang">C++</span><pre><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iostream&gt;</span>
 <span class="k">template</span><span class="w"> </span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">K</span><span class="o">&gt;</span>
@@ -342,7 +465,67 @@ In file included from /usr/include/c++/13/bits/stl_algobase.h:67,
 <li>實例化時，<strong>只有真正被呼叫到的成員函數</strong>才會被產生。</li>
 <li>C++17 起，建構時若能從參數推論，可省略 <code>&lt;&gt;</code>（例如 <code>std::vector v{1.0, 2.0};</code>），但初學時建議都寫出來。</li>
 </ul>
-<h3 id="s9-3-2">類別模板的特化</h3>
+<h3 id="s9-3-2">類別外定義與 CTAD（12/23 上課）</h3>
+<div class="code"><button class="copy" type="button" aria-label="複製程式碼">複製</button><span class="lang">C++</span><pre><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iostream&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;vector&gt;</span>
+
+<span class="k">template</span><span class="w"> </span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Box</span><span class="w"> </span><span class="p">{</span>
+<span class="k">public</span><span class="o">:</span>
+<span class="w">    </span><span class="k">explicit</span><span class="w"> </span><span class="n">Box</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">T</span><span class="w"> </span><span class="o">&amp;</span><span class="n">v</span><span class="p">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">value_</span><span class="p">(</span><span class="n">v</span><span class="p">)</span><span class="w"> </span><span class="p">{}</span>
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="n">set</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">T</span><span class="w"> </span><span class="o">&amp;</span><span class="n">v</span><span class="p">);</span><span class="w">                      </span><span class="c1">// 只宣告</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">T</span><span class="w"> </span><span class="o">&amp;</span><span class="nf">get</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">value_</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="k">private</span><span class="o">:</span>
+<span class="w">    </span><span class="n">T</span><span class="w"> </span><span class="n">value_</span><span class="p">;</span>
+<span class="p">};</span>
+
+<span class="k">template</span><span class="w"> </span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span><span class="w">                          </span><span class="c1">// 類別外定義：要寫 template 和 Box&lt;T&gt;::</span>
+<span class="kt">void</span><span class="w"> </span><span class="n">Box</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;::</span><span class="n">set</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">T</span><span class="w"> </span><span class="o">&amp;</span><span class="n">v</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">value_</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">v</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="n">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">Box</span><span class="o">&lt;</span><span class="kt">double</span><span class="o">&gt;</span><span class="w"> </span><span class="n">a</span><span class="p">(</span><span class="mf">1.5</span><span class="p">);</span><span class="w">                        </span><span class="c1">// C++17 以前一定要寫 &lt;double&gt;</span>
+<span class="w">    </span><span class="n">Box</span><span class="w"> </span><span class="nf">b</span><span class="p">(</span><span class="mi">42</span><span class="p">);</span><span class="w">                                 </span><span class="c1">// C++17 的 CTAD：從 42 推導出 Box&lt;int&gt;</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="w"> </span><span class="n">v</span><span class="p">{</span><span class="mf">0.01</span><span class="p">,</span><span class="w"> </span><span class="mf">0.02</span><span class="p">,</span><span class="w"> </span><span class="mf">0.03</span><span class="p">};</span><span class="w">           </span><span class="c1">// 同理推導出 std::vector&lt;double&gt;</span>
+<span class="w">    </span><span class="n">b</span><span class="p">.</span><span class="n">set</span><span class="p">(</span><span class="mi">7</span><span class="p">);</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">a</span><span class="p">.</span><span class="n">get</span><span class="p">()</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">" "</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">b</span><span class="p">.</span><span class="n">get</span><span class="p">()</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">" "</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">v</span><span class="p">.</span><span class="n">size</span><span class="p">()</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<pre class="out" data-title="執行結果"><code>1.5 7 3</code></pre>
+<ul>
+<li>老師提醒 <code>set</code> 本身<strong>不是模板</strong>，它只是類別模板的一個成員函數；在類別外實作時，前面還是要寫 <code>template &lt;typename T&gt;</code>，名稱要寫成 <code>Box&lt;T&gt;::set</code>，編譯器才知道它屬於哪一個類別模板。</li>
+<li><strong>CTAD</strong>（Class Template Argument Deduction，類別模板參數推導）是 C++17 的語法：建構物件時，編譯器能從<span class="gl" tabindex="0" role="button" data-g="建構函數">建構函數</span>的引數推出 T，就可以不寫角括號。</li>
+</ul>
+<p>推導的前提是資訊要夠。只有預設建構函數、又沒寫角括號時，編譯器沒有任何線索：</p>
+<div class="code"><button class="copy" type="button" aria-label="複製程式碼">複製</button><span class="lang">C++</span><pre><code><span class="k">template</span><span class="w"> </span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span>
+<span class="k">struct</span><span class="w"> </span><span class="nc">Data</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">Data</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">default</span><span class="p">;</span>
+<span class="w">    </span><span class="n">T</span><span class="w"> </span><span class="n">value</span><span class="p">{};</span>
+<span class="p">};</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">Data</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;</span><span class="w"> </span><span class="n">a</span><span class="p">;</span><span class="w">       </span><span class="c1">// 可以：明確寫出 T = int</span>
+<span class="w">    </span><span class="n">Data</span><span class="w"> </span><span class="n">b</span><span class="p">;</span><span class="w">            </span><span class="c1">// 錯誤：沒有引數，編譯器推不出 T</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<pre class="out err" data-title="編譯錯誤訊息"><code>main.cpp:9:10: error: class template argument deduction failed:
+    9 |     Data b;            // 錯誤：沒有引數，編譯器推不出 T
+      |          ^
+main.cpp:9:10: error: no matching function for call to ‘Data()’
+main.cpp:3:5: note: candidate: ‘template&lt;class T&gt; Data()-&gt; Data&lt;T&gt;’
+    3 |     Data() = default;
+      |     ^~~~
+main.cpp:3:5: note:   template argument deduction/substitution failed:
+main.cpp:9:10: note:   couldn’t deduce template parameter ‘T’
+    9 |     Data b;            // 錯誤：沒有引數，編譯器推不出 T
+      |          ^
+main.cpp:2:8: note: candidate: ‘template&lt;class T&gt; Data(Data&lt;T&gt;)-&gt; Data&lt;T&gt;’
+    2 | struct Data {
+      |        ^~~~</code></pre>
+<p>老師請大家回去試：沒有參數的建構函數要怎麼設計，<code>Data b;</code> 才推得出來？其中一種做法是替 T 加上預設型態，<code>template &lt;typename T = double&gt;</code>，這樣 <code>Data b;</code> 就會推導成 <code>Data&lt;double&gt;</code>（另一種是自己寫推導指引 deduction guide，這裡不展開）。</p>
+<div class="box teacher"><span class="tag">老師上課怎麼說</span><strong class="bt">CTAD 好不好用（12/23 上課）</strong><p>老師說 C++11 是基本，C++17 一定要學。不過他對 CTAD 有點保留：以前看到 <code>Box&lt;int&gt;</code> 一眼就知道 Box 是模板；現在寫成 <code>Box b(42);</code>，編譯器當然知道（它會先把標頭檔 include 進來），但人在讀原始碼時，沒去查 Box 的定義，可能會以為它只是一般類別。他的結論是「有好有壞」。</p></div>
+<h3 id="s9-3-3">類別模板的特化</h3>
 <div class="code"><button class="copy" type="button" aria-label="複製程式碼">複製</button><span class="lang">C++</span><pre><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iostream&gt;</span>
 <span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;string&gt;</span>
 
@@ -376,7 +559,7 @@ In file included from /usr/include/c++/13/bits/stl_algobase.h:67,
 <pre class="out" data-title="執行結果"><code>42 | 是 | 指向 101.250000 | 空指標</code></pre>
 <ul>
 <li><strong>全特化</strong>（full specialization）：所有模板參數都換成具體型態——<code>Formatter&lt;bool&gt;</code>。</li>
-<li><strong>局部特化</strong>（partial specialization，偏特化）：只固定一部分，或只限制型態的「形狀」——<code>Formatter&lt;T*&gt;</code> 適用於所有<span class="gl" tabindex="0" role="button" data-g="指標">指標</span>型態；<code>MyPair&lt;int, U&gt;</code> 適用於第一個參數是 int 的情況。</li>
+<li><strong>局部特化</strong>（partial specialization，偏特化）：只固定一部分，或只限制型態的「形狀」——<code>Formatter&lt;T*&gt;</code> 適用於所有指標型態；<code>MyPair&lt;int, U&gt;</code> 適用於第一個參數是 int 的情況。</li>
 <li><strong>只有類別模板可以局部特化</strong>，函數模板不行。</li>
 <li>老師講義提到：QuantLib 用局部特化來<strong>分類型態</strong>（例如判斷某個型態是不是指標），用全特化來<strong>精準處理特定型態</strong>。這類「關於型態的資訊」的類別叫 <strong>traits</strong>：</li>
 </ul>
@@ -391,7 +574,280 @@ In file included from /usr/include/c++/13/bits/stl_algobase.h:67,
 <span class="p">}</span>
 </code></pre></div>
 <pre class="out" data-title="執行結果"><code>false true</code></pre>
-<p>（標準程式庫的 <code>&lt;type_traits&gt;</code> 提供了大量現成的，例如 <code>std::is_pointer&lt;T&gt;::value</code>、<code>std::is_floating_point_v&lt;T&gt;</code>。）</p><section class="cc" id="cc-s9-3"><h3 class="cc-h">Concept Check：9.3 類別模板</h3><p class="cc-note">自編練習題（選擇、填空、預測輸出、找錯、寫程式），不是老師出的題目。寫程式題的參考答案都實際編譯執行過。</p><article class="q" id="q-s9-3-1" data-key="B" data-label="9.3 類別模板 Q1"><div class="q-meta"><h4><a href="#q-s9-3-1">Q1</a></h4><span class="q-kind">選擇｜中</span><span class="q-title">類別外定義</span></div><div class="q-text"><p>類別模板 <code>template &lt;typename T&gt; class Curve</code> 中宣告了 <code>T rate(double t) const;</code>，在類別外定義它的正確寫法是？</p></div><ol class="opts"><li data-k="A"><b>(A)</b><span><code>T Curve::rate(double t) const { ... }</code></span></li><li data-k="B"><b>(B)</b><span><code>template &lt;typename T&gt; T Curve&lt;T&gt;::rate(double t) const { ... }</code></span></li><li data-k="C"><b>(C)</b><span><code>template &lt;typename T&gt; T Curve::rate&lt;T&gt;(double t) const { ... }</code></span></li><li data-k="D"><b>(D)</b><span><code>T Curve&lt;T&gt;::rate(double t) const { ... }</code></span></li></ol><button class="toggle" type="button" aria-expanded="false">顯示解答</button><div class="sol" hidden><div class="ans"><strong>答案 (B)</strong><code>template &lt;typename T&gt; T Curve&lt;T&gt;::rate(double t) const { ... }</code></div><div class="why"><p class="sh">解析</p><p>類別外定義要重新宣告 template <typename T>，並用 Curve<T>:: 指明是哪個類別模板的成員。</p></div></div></article><article class="q" id="q-s9-3-2" data-key="D" data-label="9.3 類別模板 Q2"><div class="q-meta"><h4><a href="#q-s9-3-2">Q2</a></h4><span class="q-kind">選擇｜中</span><span class="q-title">局部特化</span></div><div class="q-text"><p>下列哪一項<strong>不被</strong> C++ 允許？</p></div><ol class="opts"><li data-k="A"><b>(A)</b><span>類別模板的全特化</span></li><li data-k="B"><b>(B)</b><span>類別模板的局部特化</span></li><li data-k="C"><b>(C)</b><span>函數模板的全特化</span></li><li data-k="D"><b>(D)</b><span>函數模板的局部特化</span></li></ol><button class="toggle" type="button" aria-expanded="false">顯示解答</button><div class="sol" hidden><div class="ans"><strong>答案 (D)</strong><p>函數模板的局部特化</p></div><div class="why"><p class="sh">解析</p><p>函數模板只能全特化；需要類似局部特化的效果時，用函數重載。</p></div></div></article></section></section><section class="sec" id="s9-4" data-label="9.4 typename、成員函數模板與別名"><h2><span class="num">9.4</span>typename、成員函數模板與別名</h2><h3 id="s9-4-1">typename 的第二個用途：相依型態名稱</h3>
+<p>（標準程式庫的 <code>&lt;type_traits&gt;</code> 提供了大量現成的，例如 <code>std::is_pointer&lt;T&gt;::value</code>、<code>std::is_floating_point_v&lt;T&gt;</code>。）</p>
+<div class="box teacher"><span class="tag">老師上課怎麼說</span><strong class="bt">特化不是繼承，也不是<span class="gl" tabindex="0" role="button" data-g="覆寫">覆寫</span>（12/23 上課）</strong><p>老師特別提醒：類別模板的完整特化，和主要模板之間<strong>沒有繼承關係</strong>，也談不上 override（覆寫要有繼承和虛函數，<a class="xref" href="ch08.html#s8-2">8.2 節</a>）。特化版本只是借用同一個模板名稱，內容可以完全重寫：主要模板有的成員它可以沒有，也可以多出主要模板沒有的成員。</p></div>
+<div class="code"><button class="copy" type="button" aria-label="複製程式碼">複製</button><span class="lang">C++</span><pre><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iostream&gt;</span>
+
+<span class="k">template</span><span class="w"> </span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span>
+<span class="k">struct</span><span class="w"> </span><span class="nc">Data</span><span class="w"> </span><span class="p">{</span><span class="w">                                  </span><span class="c1">// 主要模板</span>
+<span class="w">    </span><span class="n">T</span><span class="w"> </span><span class="n">value</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="nf">print</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"value = "</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">value</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="p">};</span>
+
+<span class="k">template</span><span class="w"> </span><span class="o">&lt;&gt;</span>
+<span class="k">struct</span><span class="w"> </span><span class="nc">Data</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span><span class="w">                             </span><span class="c1">// 完整特化：和主要模板沒有繼承關係</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">value</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="nf">reset</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="p">}</span><span class="w">                </span><span class="c1">// 可以有自己的成員，也可以沒有 print</span>
+<span class="p">};</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">Data</span><span class="o">&lt;</span><span class="kt">double</span><span class="o">&gt;</span><span class="w"> </span><span class="n">d</span><span class="p">{</span><span class="mf">2.5</span><span class="p">};</span>
+<span class="w">    </span><span class="n">d</span><span class="p">.</span><span class="n">print</span><span class="p">();</span>
+<span class="w">    </span><span class="n">Data</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;</span><span class="w"> </span><span class="n">a</span><span class="p">{</span><span class="mi">7</span><span class="p">};</span>
+<span class="w">    </span><span class="n">a</span><span class="p">.</span><span class="n">reset</span><span class="p">();</span>
+<span class="w">    </span><span class="n">a</span><span class="p">.</span><span class="n">print</span><span class="p">();</span><span class="w">                                 </span><span class="c1">// 錯誤：Data&lt;int&gt; 沒有 print</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<pre class="out err" data-title="編譯錯誤訊息"><code>main.cpp:20:7: error: ‘struct Data&lt;int&gt;’ has no member named ‘print’
+   20 |     a.print();                                 // 錯誤：Data&lt;int&gt; 沒有 print
+      |       ^~~~~</code></pre>
+<p>部分特化時，<code>template &lt; &gt;</code> 裡留下還沒固定的參數；完整特化則全部固定，角括號是空的。三個版本並存時，編譯器挑最特殊、又符合的那一個：</p>
+<div class="code"><button class="copy" type="button" aria-label="複製程式碼">複製</button><span class="lang">C++</span><pre><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iostream&gt;</span>
+
+<span class="k">template</span><span class="w"> </span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="p">,</span><span class="w"> </span><span class="k">typename</span><span class="w"> </span><span class="nc">U</span><span class="o">&gt;</span>
+<span class="k">struct</span><span class="w"> </span><span class="nc">Pair</span><span class="w"> </span><span class="p">{</span><span class="w">                                  </span><span class="c1">// 主要模板</span>
+<span class="w">    </span><span class="k">static</span><span class="w"> </span><span class="k">constexpr</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">kind</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"主要模板"</span><span class="p">;</span>
+<span class="p">};</span>
+
+<span class="k">template</span><span class="w"> </span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span>
+<span class="k">struct</span><span class="w"> </span><span class="nc">Pair</span><span class="o">&lt;</span><span class="n">T</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span><span class="w">                          </span><span class="c1">// 部分特化：第二個固定 int，第一個還是 T</span>
+<span class="w">    </span><span class="k">static</span><span class="w"> </span><span class="k">constexpr</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">kind</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"部分特化 &lt;T, int&gt;"</span><span class="p">;</span>
+<span class="p">};</span>
+
+<span class="k">template</span><span class="w"> </span><span class="o">&lt;&gt;</span>
+<span class="k">struct</span><span class="w"> </span><span class="nc">Pair</span><span class="o">&lt;</span><span class="kt">double</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span><span class="w">                     </span><span class="c1">// 完整特化：兩個都固定，template &lt;&gt; 是空的</span>
+<span class="w">    </span><span class="k">static</span><span class="w"> </span><span class="k">constexpr</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">kind</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"完整特化 &lt;double, int&gt;"</span><span class="p">;</span>
+<span class="p">};</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">Pair</span><span class="o">&lt;</span><span class="kt">char</span><span class="p">,</span><span class="w"> </span><span class="kt">char</span><span class="o">&gt;::</span><span class="n">kind</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">Pair</span><span class="o">&lt;</span><span class="kt">char</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="o">&gt;::</span><span class="n">kind</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">Pair</span><span class="o">&lt;</span><span class="kt">double</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="o">&gt;::</span><span class="n">kind</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<pre class="out" data-title="執行結果"><code>主要模板
+部分特化 &lt;T, int&gt;
+完整特化 &lt;double, int&gt;</code></pre>
+<ul>
+<li><code>static constexpr</code> 成員：static 表示它屬於整個類別、不屬於某個物件（<a class="xref" href="ch07.html#s7-5">7.5 節</a>）；<span class="gl" tabindex="0" role="button" data-g="constexpr">constexpr</span> 要求在編譯期就確定。老師說在模板裡這個 constexpr 一定要加，因為這些值必須在編譯期決定。</li>
+<li>老師提到 QuantLib 裡有很多特化：有些金融商品有特殊情況，就用特化處理。</li>
+</ul>
+<h3 id="s9-3-4">QuantLib 裡的類別模板（12/23 上課）</h3>
+<p>老師把這學期看過的類別模板串起來：</p>
+<table>
+<thead>
+<tr>
+<th>類別模板</th>
+<th>給它的模板參數</th>
+<th>說明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>std::vector&lt;T&gt;</code></td>
+<td>元素型態</td>
+<td>泛型<span class="gl" tabindex="0" role="button" data-g="容器">容器</span></td>
+</tr>
+<tr>
+<td><code>std::shared_ptr&lt;Bond&gt;</code></td>
+<td>指向的物件型態</td>
+<td><span class="gl" tabindex="0" role="button" data-g="智慧指標">智慧指標</span>也是類別模板：指標是複合型態，總要告訴它指向什麼</td>
+</tr>
+<tr>
+<td><code>GenericEngine&lt;Arguments, Results&gt;</code></td>
+<td>輸入、輸出的型態</td>
+<td>QuantLib 的評價引擎</td>
+</tr>
+<tr>
+<td><code>PiecewiseYieldCurve&lt;Traits, Interpolator&gt;</code></td>
+<td><span class="gl" tabindex="0" role="button" data-g="折現">折現</span>方式、內插方式</td>
+<td>分段<span class="gl" tabindex="0" role="button" data-g="殖利率">殖利率</span>曲線</td>
+</tr>
+<tr>
+<td><code>Handle&lt;Quote&gt;</code></td>
+<td><span class="gl" tabindex="0" role="button" data-g="連結">連結</span>的物件</td>
+<td>連到市場報價，配合<span class="gl" tabindex="0" role="button" data-g="觀察者模式">觀察者模式</span>（<a class="xref" href="ch10.html#s10-2">10.2 節</a>）</td>
+</tr>
+</tbody>
+</table>
+<div class="box teacher"><span class="tag">老師上課怎麼說</span><strong class="bt">GenericEngine：把評價引擎的介面抽出來</strong><p>老師的說法：把評價引擎想成一台計算機，不管評價哪一種商品，抽象來看都只有兩件事：輸入什麼（arguments），輸出什麼（results）。不同商品要傳的參數不同，跟契約內容有關，有的簡單、有的很複雜；回傳的分析結果也不同，股權、債券、衍生性商品各有自己要算的東西。所以 QuantLib 把這兩個型態做成模板參數，給定具體的 Arguments、Results 型態之後，就得到一個具體的類別，可以再被繼承、拿來建構各種引擎。</p>
+<p>PiecewiseYieldCurve 也一樣：折現方式和內插方式（<code>Linear</code>、<code>LogLinear</code>、<code>Cubic</code> 等）都是可以抽換的元件。老師說難的是先學會這些元件怎麼拆、再怎麼組回你要用的工具，這需要 C++ 的觀念加上財務工程的知識。期末作業會有一題和 GenericEngine 有關，用來帶出這種設計方式；講義裡比較各種特化的那一段，因為上課沒時間講，也會放進期末作業。</p></div>
+<h3 id="s9-3-5">推導：LogLinear 內插等於遠期利率分段固定</h3>
+<p>PiecewiseYieldCurve 最常見的組合是「對折現因子做 log-linear 內插」。這一節推導它的意義：<strong>在兩個節點之間，瞬間遠期利率是常數</strong>。再用一個類別模板，把內插方法當成模板參數，實際算一次。</p>
+<p><strong>前提與目標</strong></p>
+<ul>
+<li>已知兩個相鄰節點的折現因子：時間 \(t_0 &lt; t_1\)（單位：年），折現因子 \(D_0 = D(t_0) &gt; 0\)、\(D_1 = D(t_1) &gt; 0\)。</li>
+<li>log-linear 內插的定義：在 \(t_0 \le t \le t_1\) 之間，\(\ln D(t)\) 是 \(t\) 的一次函數，而且通過兩個節點。</li>
+<li>瞬間遠期利率的定義：\(f(t) = -\dfrac{d}{dt}\ln D(t)\)（單位：每年，連續複利）。</li>
+<li>目標：證明 \(D(t) = D_0\left(\dfrac{D_1}{D_0}\right)^{w}\)，其中 \(w = \dfrac{t-t_0}{t_1-t_0}\)；並且 \(f(t) = \dfrac{\ln D_0 - \ln D_1}{t_1 - t_0}\)，在這一段裡是常數。</li>
+<li>範圍：只討論一段之內；在節點上，左右兩段的遠期利率一般不相等（分段固定，節點處會跳）。</li>
+</ul>
+<p><strong>逐步推導</strong></p>
+<p>第 1 步。由定義，\(\ln D(t)\) 是一次函數，可以寫成 \(\ln D(t) = a + b\,t\)，其中 \(a\)、\(b\) 是待定的實數。（依 log-linear 內插的定義）</p>
+<p>第 2 步。代入兩個節點：\(a + b\,t_0 = \ln D_0\)，\(a + b\,t_1 = \ln D_1\)。（一次函數通過兩個節點）</p>
+<p>第 3 步。兩式相減，得到 \(b\,(t_1 - t_0) = \ln D_1 - \ln D_0\)。因為 \(t_1 &gt; t_0\)，可以兩邊同除 \(t_1 - t_0\)：\(b = \dfrac{\ln D_1 - \ln D_0}{t_1 - t_0}\)。（第 2 步相減）</p>
+<p>第 4 步。把 \(a = \ln D_0 - b\,t_0\) 代回，\(\ln D(t) = \ln D_0 + b\,(t - t_0) = \ln D_0 + w\,(\ln D_1 - \ln D_0)\)，其中 \(w = \dfrac{t - t_0}{t_1 - t_0}\)，介於 0 和 1。（第 1、3 步）</p>
+<p>第 5 步。兩邊取指數：\(D(t) = D_0 \cdot e^{\,w(\ln D_1 - \ln D_0)} = D_0\left(\dfrac{D_1}{D_0}\right)^{w}\)。（\(e^{\ln x} = x\)，以及 \(e^{w\ln y} = y^{w}\)，這裡 \(D_0\)、\(D_1\) 都是正數）</p>
+<p>第 6 步。依遠期利率的定義，對第 4 步的結果微分：\(f(t) = -\dfrac{d}{dt}\left[\ln D_0 + b\,(t - t_0)\right] = -b = \dfrac{\ln D_0 - \ln D_1}{t_1 - t_0}\)。這個值和 \(t\) 無關，所以整段都一樣。（常數的導數是 0）</p>
+<p>檢查單位：\(\ln D\) 沒有單位，\(t_1 - t_0\) 的單位是年，所以 \(f\) 的單位是「每年」，和利率一致。</p>
+<p><strong>特例檢查</strong></p>
+<table>
+<thead>
+<tr>
+<th>情況</th>
+<th>代入</th>
+<th>應該得到</th>
+<th>推導結果</th>
+<th>一致</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>左端點</td>
+<td>\(t = t_0\)，\(w = 0\)</td>
+<td>\(D_0\)</td>
+<td>\(D_0 (D_1/D_0)^0 = D_0\)</td>
+<td>是</td>
+</tr>
+<tr>
+<td>右端點</td>
+<td>\(t = t_1\)，\(w = 1\)</td>
+<td>\(D_1\)</td>
+<td>\(D_0 (D_1/D_0)^1 = D_1\)</td>
+<td>是</td>
+</tr>
+<tr>
+<td>水平曲線</td>
+<td>\(D(t) = e^{-rt}\)，\(r\) 是常數</td>
+<td>任何 \(t\) 都是 \(e^{-rt}\)，遠期利率 \(r\)</td>
+<td>\(e^{-rt_0}\,e^{-r(t-t_0)} = e^{-rt}\)；\(f = r\)</td>
+<td>是</td>
+</tr>
+<tr>
+<td>兩節點相同</td>
+<td>\(D_1 = D_0\)</td>
+<td>這段沒有折現，遠期利率 0</td>
+<td>\(D(t) = D_0\)，\(f = 0\)</td>
+<td>是</td>
+</tr>
+</tbody>
+</table>
+<p><strong>和直線內插比較</strong>：如果改成直接對 \(D\) 做直線內插，\(D(t) = D_0 + w(D_1 - D_0)\)，則 \(f(t) = -\dfrac{D&#x27;(t)}{D(t)} = \dfrac{(D_0 - D_1)/(t_1 - t_0)}{D(t)}\)。分子是常數，分母 \(D(t)\) 隨 \(t\) 遞減（\(D_1 &lt; D_0\) 時），所以遠期利率在這一段裡會一路變大，不是常數。</p>
+<p>下面用類別模板實作兩種內插：內插方法是模板參數，編譯期就決定；遠期利率用數值微分計算。節點用 \(D(1) = 0.98\)、\(D(2) = 0.955\)。</p>
+<div class="code"><button class="copy" type="button" aria-label="複製程式碼">複製</button><span class="lang">C++</span><pre><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;cmath&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iomanip&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iostream&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;vector&gt;</span>
+
+<span class="k">struct</span><span class="w"> </span><span class="nc">Linear</span><span class="w"> </span><span class="p">{</span><span class="w">                                   </span><span class="c1">// 對折現因子做直線內插</span>
+<span class="w">    </span><span class="k">static</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="nf">interp</span><span class="p">(</span><span class="kt">double</span><span class="w"> </span><span class="n">t0</span><span class="p">,</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">d0</span><span class="p">,</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">t1</span><span class="p">,</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">d1</span><span class="p">,</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">t</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">d0</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="p">(</span><span class="n">d1</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">d0</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="n">t</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">t0</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="p">(</span><span class="n">t1</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">t0</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">};</span>
+<span class="k">struct</span><span class="w"> </span><span class="nc">LogLinear</span><span class="w"> </span><span class="p">{</span><span class="w">                                </span><span class="c1">// 對 ln(折現因子) 做直線內插</span>
+<span class="w">    </span><span class="k">static</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="nf">interp</span><span class="p">(</span><span class="kt">double</span><span class="w"> </span><span class="n">t0</span><span class="p">,</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">d0</span><span class="p">,</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">t1</span><span class="p">,</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">d1</span><span class="p">,</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">t</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">d0</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">pow</span><span class="p">(</span><span class="n">d1</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">d0</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="n">t</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">t0</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="p">(</span><span class="n">t1</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">t0</span><span class="p">));</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">};</span>
+
+<span class="k">template</span><span class="w"> </span><span class="o">&lt;</span><span class="k">class</span><span class="w"> </span><span class="nc">Interpolator</span><span class="o">&gt;</span><span class="w">                     </span><span class="c1">// 內插方法是模板參數，編譯期就決定</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">DiscountCurve</span><span class="w"> </span><span class="p">{</span>
+<span class="k">public</span><span class="o">:</span>
+<span class="w">    </span><span class="n">DiscountCurve</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="kt">double</span><span class="o">&gt;</span><span class="w"> </span><span class="n">t</span><span class="p">,</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="kt">double</span><span class="o">&gt;</span><span class="w"> </span><span class="n">d</span><span class="p">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">t_</span><span class="p">(</span><span class="n">t</span><span class="p">),</span><span class="w"> </span><span class="n">d_</span><span class="p">(</span><span class="n">d</span><span class="p">)</span><span class="w"> </span><span class="p">{}</span>
+<span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="n">discount</span><span class="p">(</span><span class="kt">double</span><span class="w"> </span><span class="n">t</span><span class="p">)</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">        </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">t_</span><span class="p">.</span><span class="n">size</span><span class="p">()</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">t</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">t_</span><span class="p">[</span><span class="n">i</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">])</span><span class="w"> </span><span class="o">++</span><span class="n">i</span><span class="p">;</span><span class="w">   </span><span class="c1">// 找 t 落在哪一段</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">Interpolator</span><span class="o">::</span><span class="n">interp</span><span class="p">(</span><span class="n">t_</span><span class="p">[</span><span class="n">i</span><span class="p">],</span><span class="w"> </span><span class="n">d_</span><span class="p">[</span><span class="n">i</span><span class="p">],</span><span class="w"> </span><span class="n">t_</span><span class="p">[</span><span class="n">i</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">],</span><span class="w"> </span><span class="n">d_</span><span class="p">[</span><span class="n">i</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">],</span><span class="w"> </span><span class="n">t</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="n">forward</span><span class="p">(</span><span class="kt">double</span><span class="w"> </span><span class="n">t</span><span class="p">,</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">h</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1e-6</span><span class="p">)</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="p">{</span><span class="w">     </span><span class="c1">// 瞬間遠期利率 f(t) = -d ln D / dt（數值微分）</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="o">-</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">log</span><span class="p">(</span><span class="n">discount</span><span class="p">(</span><span class="n">t</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">h</span><span class="p">))</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">log</span><span class="p">(</span><span class="n">discount</span><span class="p">(</span><span class="n">t</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">h</span><span class="p">)))</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="p">(</span><span class="mi">2</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">h</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="k">private</span><span class="o">:</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="kt">double</span><span class="o">&gt;</span><span class="w"> </span><span class="n">t_</span><span class="p">,</span><span class="w"> </span><span class="n">d_</span><span class="p">;</span>
+<span class="p">};</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="kt">double</span><span class="o">&gt;</span><span class="w"> </span><span class="n">t</span><span class="p">{</span><span class="mf">0.0</span><span class="p">,</span><span class="w"> </span><span class="mf">1.0</span><span class="p">,</span><span class="w"> </span><span class="mf">2.0</span><span class="p">},</span><span class="w"> </span><span class="n">d</span><span class="p">{</span><span class="mf">1.0</span><span class="p">,</span><span class="w"> </span><span class="mf">0.98</span><span class="p">,</span><span class="w"> </span><span class="mf">0.955</span><span class="p">};</span>
+<span class="w">    </span><span class="n">DiscountCurve</span><span class="o">&lt;</span><span class="n">LogLinear</span><span class="o">&gt;</span><span class="w"> </span><span class="n">ll</span><span class="p">(</span><span class="n">t</span><span class="p">,</span><span class="w"> </span><span class="n">d</span><span class="p">);</span>
+<span class="w">    </span><span class="n">DiscountCurve</span><span class="o">&lt;</span><span class="n">Linear</span><span class="o">&gt;</span><span class="w">    </span><span class="n">li</span><span class="p">(</span><span class="n">t</span><span class="p">,</span><span class="w"> </span><span class="n">d</span><span class="p">);</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">fixed</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">setprecision</span><span class="p">(</span><span class="mi">6</span><span class="p">);</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"D(1.5)：LogLinear "</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">ll</span><span class="p">.</span><span class="n">discount</span><span class="p">(</span><span class="mf">1.5</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"，Linear "</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">li</span><span class="p">.</span><span class="n">discount</span><span class="p">(</span><span class="mf">1.5</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">double</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="mf">1.2</span><span class="p">,</span><span class="w"> </span><span class="mf">1.5</span><span class="p">,</span><span class="w"> </span><span class="mf">1.8</span><span class="p">})</span>
+<span class="w">        </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"f("</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">setprecision</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">setprecision</span><span class="p">(</span><span class="mi">6</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">")：LogLinear "</span>
+<span class="w">                  </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">ll</span><span class="p">.</span><span class="n">forward</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"，Linear "</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">li</span><span class="p">.</span><span class="n">forward</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"公式 ln(0.98/0.955) = "</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">log</span><span class="p">(</span><span class="mf">0.98</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">0.955</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<pre class="out" data-title="執行結果"><code>D(1.5)：LogLinear 0.967419，Linear 0.967500
+f(1.2)：LogLinear 0.025841，Linear 0.025641
+f(1.5)：LogLinear 0.025841，Linear 0.025840
+f(1.8)：LogLinear 0.025841，Linear 0.026042
+公式 ln(0.98/0.955) = 0.025841</code></pre>
+<ul>
+<li>LogLinear 的 \(D(1.5) = \sqrt{0.98 \times 0.955} \approx 0.967419\)（第 5 步、\(w = 0.5\)），三個點的遠期利率都是 \(\ln(0.98/0.955) \approx 0.025841\)，和第 6 步一致。</li>
+<li>Linear 的 \(D(1.5)\) 是兩者的平均 0.9675；遠期利率從 0.025641 變到 0.026042，隨時間變大，和上面的比較一致。</li>
+<li>程式裡的 <code>DiscountCurve&lt;LogLinear&gt;</code> 就是 <code>PiecewiseYieldCurve&lt;Discount, LogLinear&gt;</code> 的縮小版：要換內插方法，只要換模板參數。</li>
+</ul>
+<p><strong>符號表</strong></p>
+<table>
+<thead>
+<tr>
+<th>符號</th>
+<th>意思</th>
+<th>單位</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>\(t_0, t_1\)</td>
+<td>相鄰兩個節點的時間</td>
+<td>年</td>
+</tr>
+<tr>
+<td>\(D_0, D_1\)</td>
+<td>兩個節點的折現因子</td>
+<td>無</td>
+</tr>
+<tr>
+<td>\(D(t)\)</td>
+<td>時間 \(t\) 的折現因子</td>
+<td>無</td>
+</tr>
+<tr>
+<td>\(w\)</td>
+<td>\(t\) 在這一段裡的位置比例</td>
+<td>無，介於 0 和 1</td>
+</tr>
+<tr>
+<td>\(a, b\)</td>
+<td>\(\ln D(t) = a + bt\) 的係數</td>
+<td>\(a\) 無單位，\(b\) 每年</td>
+</tr>
+<tr>
+<td>\(f(t)\)</td>
+<td>瞬間遠期利率（連續複利）</td>
+<td>每年</td>
+</tr>
+<tr>
+<td>\(r\)</td>
+<td>水平曲線的常數利率</td>
+<td>每年</td>
+</tr>
+</tbody>
+</table><section class="cc" id="cc-s9-3"><h3 class="cc-h">Concept Check：9.3 類別模板</h3><p class="cc-note">自編練習題（選擇、填空、預測輸出、找錯、寫程式），不是老師出的題目。寫程式題的參考答案都實際編譯執行過。</p><article class="q" id="q-s9-3-1" data-key="B" data-label="9.3 類別模板 Q1"><div class="q-meta"><h4><a href="#q-s9-3-1">Q1</a></h4><span class="q-kind">選擇｜中</span><span class="q-title">類別外定義</span></div><div class="q-text"><p>類別模板 <code>template &lt;typename T&gt; class Curve</code> 中宣告了 <code>T rate(double t) const;</code>，在類別外定義它的正確寫法是？</p></div><ol class="opts"><li data-k="A"><b>(A)</b><span><code>T Curve::rate(double t) const { ... }</code></span></li><li data-k="B"><b>(B)</b><span><code>template &lt;typename T&gt; T Curve&lt;T&gt;::rate(double t) const { ... }</code></span></li><li data-k="C"><b>(C)</b><span><code>template &lt;typename T&gt; T Curve::rate&lt;T&gt;(double t) const { ... }</code></span></li><li data-k="D"><b>(D)</b><span><code>T Curve&lt;T&gt;::rate(double t) const { ... }</code></span></li></ol><button class="toggle" type="button" aria-expanded="false">顯示解答</button><div class="sol" hidden><div class="ans"><strong>答案 (B)</strong><code>template &lt;typename T&gt; T Curve&lt;T&gt;::rate(double t) const { ... }</code></div><div class="why"><p class="sh">解析</p><p>類別外定義要重新宣告 template <typename T>，並用 Curve<T>:: 指明是哪個類別模板的成員。</p></div></div></article><article class="q" id="q-s9-3-2" data-label="9.3 類別模板 Q2"><div class="q-meta"><h4><a href="#q-s9-3-2">Q2</a></h4><span class="q-kind">預測輸出｜難</span><span class="q-title">重載解析</span></div><div class="q-text"><p>下面程式印出什麼？</p>
+<div class="code"><button class="copy" type="button" aria-label="複製程式碼">複製</button><span class="lang">C++</span><pre><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iostream&gt;</span>
+<span class="k">template</span><span class="w"> </span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">f</span><span class="p">(</span><span class="n">T</span><span class="p">)</span><span class="w">  </span><span class="p">{</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"T "</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="k">template</span><span class="w"> </span><span class="o">&lt;&gt;</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">f</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;</span><span class="p">(</span><span class="kt">int</span><span class="p">)</span><span class="w">     </span><span class="p">{</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"int特化 "</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="kt">void</span><span class="w"> </span><span class="n">f</span><span class="p">(</span><span class="kt">int</span><span class="p">)</span><span class="w">                      </span><span class="p">{</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"普通 "</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="kt">int</span><span class="w"> </span><span class="n">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">f</span><span class="p">(</span><span class="mi">7</span><span class="p">);</span>
+<span class="w">    </span><span class="n">f</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;</span><span class="p">(</span><span class="mi">7</span><span class="p">);</span>
+<span class="w">    </span><span class="n">f</span><span class="p">(</span><span class="sc">'A'</span><span class="p">);</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div></div><button class="toggle" type="button" aria-expanded="false">顯示解答</button><div class="sol" hidden><div class="ans"><strong>答案</strong><pre class="out" data-title="執行結果"><code>普通 int特化 T</code></pre></div><div class="why"><p class="sh">解析</p><p>f(7)：普通函數完全相符，優先於模板。f<int>(7)：明確指定模板，用 int 的完整特化。f('A')：普通函數要把 char 提升成 int，模板推論 T = char 完全相符，所以選主要模板。</p></div></div></article><article class="q" id="q-s9-3-3" data-key="A" data-label="9.3 類別模板 Q3"><div class="q-meta"><h4><a href="#q-s9-3-3">Q3</a></h4><span class="q-kind">選擇｜中</span><span class="q-title">特化與繼承</span></div><div class="q-text"><p><code>Data&lt;int&gt;</code> 是類別模板 <code>Data&lt;T&gt;</code> 的完整特化，主要模板有成員函數 <code>print()</code>。下列敘述何者正確？</p></div><ol class="opts"><li data-k="A"><b>(A)</b><span>特化版本沒寫的成員函數，就不能呼叫</span></li><li data-k="B"><b>(B)</b><span>特化版本會自動繼承主要模板的全部成員函數</span></li><li data-k="C"><b>(C)</b><span>特化版本裡的同名函數會覆寫主要模板的虛函數</span></li><li data-k="D"><b>(D)</b><span>特化版本一定要和主要模板擁有一模一樣的成員</span></li></ol><button class="toggle" type="button" aria-expanded="false">顯示解答</button><div class="sol" hidden><div class="ans"><strong>答案 (A)</strong><p>特化版本沒寫的成員函數，就不能呼叫</p></div><div class="why"><p class="sh">解析</p><p>完整特化和主要模板沒有繼承關係，只是共用模板名稱，內容可以完全不同；主要模板有的成員，特化版本沒寫就沒有，也談不上覆寫。</p></div></div></article><article class="q" id="q-s9-3-4" data-label="9.3 類別模板 Q4"><div class="q-meta"><h4><a href="#q-s9-3-4">Q4</a></h4><span class="q-kind">簡答｜中</span><span class="q-title">assert 與 static_assert</span></div><div class="q-text"><p><code>assert</code> 和 <code>static_assert</code> 都是用來檢查條件，說明兩者在「什麼時候檢查」與「能不能關掉」上的差別。</p></div><button class="toggle" type="button" aria-expanded="false">顯示解答</button><div class="sol" hidden><div class="ans"><strong>答案</strong><p>assert 是 <code>&lt;cassert&gt;</code> 裡的前置處理器巨集，在執行期檢查，條件不成立時程式中止；定義 NDEBUG 之後，所有 assert 都不會檢查，適合開發時用、發布時關掉。static_assert 是 C++11 起語言本身的一部分，在編譯期檢查，條件不成立就編譯失敗並顯示自訂的錯誤訊息，沒辦法用 NDEBUG 關掉。</p></div></div></article><article class="q" id="q-s9-3-5" data-key="D" data-label="9.3 類別模板 Q5"><div class="q-meta"><h4><a href="#q-s9-3-5">Q5</a></h4><span class="q-kind">選擇｜中</span><span class="q-title">局部特化</span></div><div class="q-text"><p>下列哪一項<strong>不被</strong> C++ 允許？</p></div><ol class="opts"><li data-k="A"><b>(A)</b><span>類別模板的全特化</span></li><li data-k="B"><b>(B)</b><span>類別模板的局部特化</span></li><li data-k="C"><b>(C)</b><span>函數模板的全特化</span></li><li data-k="D"><b>(D)</b><span>函數模板的局部特化</span></li></ol><button class="toggle" type="button" aria-expanded="false">顯示解答</button><div class="sol" hidden><div class="ans"><strong>答案 (D)</strong><p>函數模板的局部特化</p></div><div class="why"><p class="sh">解析</p><p>函數模板只能全特化；需要類似局部特化的效果時，用函數重載。</p></div></div></article></section></section><section class="sec" id="s9-4" data-label="9.4 typename、成員函數模板與別名"><h2><span class="num">9.4</span>typename、成員函數模板與別名</h2><h3 id="s9-4-1">typename 的第二個用途：相依型態名稱</h3>
 <p><code>typename</code> 除了宣告型態參數，還有一個用途：在模板內部，<strong>依賴模板參數的名稱</strong>（例如 <code>T::value_type</code>），編譯器不知道它是型態還是靜態<span class="gl" tabindex="0" role="button" data-g="成員變數">成員變數</span>，預設當成「值」。如果它是型態，必須在前面加 <code>typename</code>：</p>
 <div class="code"><button class="copy" type="button" aria-label="複製程式碼">複製</button><span class="lang">C++</span><pre><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iostream&gt;</span>
 <span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;vector&gt;</span>
@@ -468,8 +924,8 @@ In file included from /usr/include/c++/13/bits/stl_algobase.h:67,
 <ul>
 <li><code>typedef</code> 無法替模板取別名，要用 <code>using</code>。</li>
 <li>好處：深度巢狀的型態有了有意義的名字；之後要把 <code>std::vector</code> 換成 <code>std::deque</code>，只改別名那一行。</li>
-<li>類別內也常見 <code>using value_type = T;</code> 這種型態別名——標準<span class="gl" tabindex="0" role="button" data-g="容器">容器</span>的 <code>value_type</code>、<code>iterator</code> 就是這樣來的。</li>
-</ul><section class="cc" id="cc-s9-4"><h3 class="cc-h">Concept Check：9.4 typename、成員函數模板與別名</h3><p class="cc-note">自編練習題（選擇、填空、預測輸出、找錯、寫程式），不是老師出的題目。寫程式題的參考答案都實際編譯執行過。</p><article class="q" id="q-s9-4-1" data-label="9.4 typename、成員函數模板與別名 Q1"><div class="q-meta"><h4><a href="#q-s9-4-1">Q1</a></h4><span class="q-kind">簡答｜中</span><span class="q-title">typename 的必要性</span></div><div class="q-text"><p>在模板中寫 <code>T::iterator it;</code> 為什麼可能編譯失敗？要怎麼修正？</p></div><button class="toggle" type="button" aria-expanded="false">顯示解答</button><div class="sol" hidden><div class="ans"><strong>答案</strong><p>T::iterator 依賴模板參數 T，編譯器在看到模板定義時還不知道 T 是什麼，無法判斷 T::iterator 是型態還是靜態成員變數，預設會當成值來解析，於是 <code>T::iterator it;</code> 變成不合法的語法。修正方式是加上 typename，明確告訴編譯器它是型態：<code>typename T::iterator it;</code>（或改用 <code>auto it = c.begin();</code>）。</p></div></div></article><article class="q" id="q-s9-4-2" data-key="A" data-label="9.4 typename、成員函數模板與別名 Q2"><div class="q-meta"><h4><a href="#q-s9-4-2">Q2</a></h4><span class="q-kind">選擇｜中</span><span class="q-title">成員函數模板</span></div><div class="q-text"><p>為什麼成員函數模板不能宣告為 virtual？</p></div><ol class="opts"><li data-k="A"><b>(A)</b><span>虛函數表無法預先列出所有實例化版本</span></li><li data-k="B"><b>(B)</b><span>模板函數不能有任何回傳值</span></li><li data-k="C"><b>(C)</b><span>虛函數只能出現在類別模板之中</span></li><li data-k="D"><b>(D)</b><span>成員函數模板一律被視為 static</span></li></ol><button class="toggle" type="button" aria-expanded="false">顯示解答</button><div class="sol" hidden><div class="ans"><strong>答案 (A)</strong><p>虛函數表無法預先列出所有實例化版本</p></div><div class="why"><p class="sh">解析</p><p>虛函數表要列出每個虛函數的確切位址；函數模板可能被任意多種型態實例化，編譯器無法事先建立表格。</p></div></div></article></section></section><section class="sec" id="s9-5" data-label="9.5 模板的編譯：為什麼放在標頭檔"><h2><span class="num">9.5</span>模板的編譯：為什麼放在標頭檔</h2><p>一般函數可以「宣告放 .h、定義放 .cpp」（<a class="xref" href="ch05.html">第 5 章</a>）；<strong>模板通常整個放在標頭檔</strong>。老師的實務建議：類別定義、模板的宣告與定義都放標頭檔，一般函數與類別成員函數的實作放 .cpp；QuantLib 的標頭檔就是這樣。老師也提醒，寫模板時編譯錯誤會分階段出現：先檢查模板本身的語法（少分號、名稱找不到），實例化後再像一般函數一樣檢查型態，有些型態錯誤要到最後<span class="gl" tabindex="0" role="button" data-g="連結">連結</span>時才會出現。原因：編譯器要實例化 <code>TimeSeries&lt;double&gt;</code>，就必須在<strong>那個 .cpp 檔裡看得到模板的完整定義</strong>。如果定義藏在另一個 .cpp，編譯使用端時無法產生程式碼，到連結時就會出現 <code>undefined reference</code>：</p>
+<li>類別內也常見 <code>using value_type = T;</code> 這種型態別名——標準容器的 <code>value_type</code>、<code>iterator</code> 就是這樣來的。</li>
+</ul><section class="cc" id="cc-s9-4"><h3 class="cc-h">Concept Check：9.4 typename、成員函數模板與別名</h3><p class="cc-note">自編練習題（選擇、填空、預測輸出、找錯、寫程式），不是老師出的題目。寫程式題的參考答案都實際編譯執行過。</p><article class="q" id="q-s9-4-1" data-label="9.4 typename、成員函數模板與別名 Q1"><div class="q-meta"><h4><a href="#q-s9-4-1">Q1</a></h4><span class="q-kind">簡答｜中</span><span class="q-title">typename 的必要性</span></div><div class="q-text"><p>在模板中寫 <code>T::iterator it;</code> 為什麼可能編譯失敗？要怎麼修正？</p></div><button class="toggle" type="button" aria-expanded="false">顯示解答</button><div class="sol" hidden><div class="ans"><strong>答案</strong><p>T::iterator 依賴模板參數 T，編譯器在看到模板定義時還不知道 T 是什麼，無法判斷 T::iterator 是型態還是靜態成員變數，預設會當成值來解析，於是 <code>T::iterator it;</code> 變成不合法的語法。修正方式是加上 typename，明確告訴編譯器它是型態：<code>typename T::iterator it;</code>（或改用 <code>auto it = c.begin();</code>）。</p></div></div></article><article class="q" id="q-s9-4-2" data-key="A" data-label="9.4 typename、成員函數模板與別名 Q2"><div class="q-meta"><h4><a href="#q-s9-4-2">Q2</a></h4><span class="q-kind">選擇｜中</span><span class="q-title">成員函數模板</span></div><div class="q-text"><p>為什麼成員函數模板不能宣告為 virtual？</p></div><ol class="opts"><li data-k="A"><b>(A)</b><span>虛函數表無法預先列出所有實例化版本</span></li><li data-k="B"><b>(B)</b><span>模板函數不能有任何回傳值</span></li><li data-k="C"><b>(C)</b><span>虛函數只能出現在類別模板之中</span></li><li data-k="D"><b>(D)</b><span>成員函數模板一律被視為 static</span></li></ol><button class="toggle" type="button" aria-expanded="false">顯示解答</button><div class="sol" hidden><div class="ans"><strong>答案 (A)</strong><p>虛函數表無法預先列出所有實例化版本</p></div><div class="why"><p class="sh">解析</p><p>虛函數表要列出每個虛函數的確切位址；函數模板可能被任意多種型態實例化，編譯器無法事先建立表格。</p></div></div></article></section></section><section class="sec" id="s9-5" data-label="9.5 模板的編譯：為什麼放在標頭檔"><h2><span class="num">9.5</span>模板的編譯：為什麼放在標頭檔</h2><p>一般函數可以「宣告放 .h、定義放 .cpp」（<a class="xref" href="ch05.html">第 5 章</a>）；<strong>模板通常整個放在標頭檔</strong>。老師的實務建議：類別定義、模板的宣告與定義都放標頭檔，一般函數與類別成員函數的實作放 .cpp；QuantLib 的標頭檔就是這樣。老師也提醒，寫模板時編譯錯誤會分階段出現：先檢查模板本身的語法（少分號、名稱找不到），實例化後再像一般函數一樣檢查型態，有些型態錯誤要到最後連結時才會出現。原因：編譯器要實例化 <code>TimeSeries&lt;double&gt;</code>，就必須在<strong>那個 .cpp 檔裡看得到模板的完整定義</strong>。如果定義藏在另一個 .cpp，編譯使用端時無法產生程式碼，到連結時就會出現 <code>undefined reference</code>：</p>
 <div class="code"><button class="copy" type="button" aria-label="複製程式碼">複製</button><span class="lang">C++ 檔案：avg.h</span><pre><code><span class="c1">// avg.h：只有宣告</span>
 <span class="k">template</span><span class="w"> </span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span>
 <span class="n">T</span><span class="w"> </span><span class="n">average</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">T</span><span class="w"> </span><span class="o">*</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">n</span><span class="p">);</span>
@@ -566,7 +1022,7 @@ NAV=15.32, date=2026-11-13
 <li><code>typename... T</code> 宣告<strong>參數包</strong>，可以接受<strong>零個到任意個</strong>參數，型態也可以各不相同。</li>
 <li><code>sizeof...(args)</code> 取得參數個數。</li>
 <li><strong>展開參數包</strong>：C++11 用「處理第一個 + 遞迴處理剩下的 + 一個同名的終止函數」；C++17 有<strong>折疊表達式</strong> <code>(std::cout &lt;&lt; ... &lt;&lt; args)</code>、<code>(args + ...)</code>。</li>
-<li>標準程式庫的 <code>std::make_shared&lt;T&gt;(args...)</code>、<code>std::make_unique</code>、<code>std::tuple</code>、<code>std::function</code> 都靠可變參數模板，把參數原封不動轉交給<span class="gl" tabindex="0" role="button" data-g="建構函數">建構函數</span>。</li>
+<li>標準程式庫的 <code>std::make_shared&lt;T&gt;(args...)</code>、<code>std::make_unique</code>、<code>std::tuple</code>、<code>std::function</code> 都靠可變參數模板，把參數原封不動轉交給建構函數。</li>
 </ul>
 <h3 id="s9-6-2">模板模板參數</h3>
 <p>模板的參數本身也可以是<strong>一個模板</strong>：</p>
@@ -672,7 +1128,7 @@ YTM = 3.78137%</code></pre>
 <nav class="pager" aria-label="上一頁與下一頁"><a class="prev" href="ch08.html"><small>← 上一章</small>第 8 章　類別 class（二）：繼承、多型與設計模式</a><a class="next" href="ch10.html"><small>下一章 →</small>第 10 章　課程總結：從語法到量化程式庫</a></nav></main>
 <footer class="site-foot"><span>金融程式計算：C++｜課程筆記</span></footer>
 <script src="assets/katex/katex.min.js"></script><script src="assets/katex/auto-render.min.js"></script>
-<script src="assets/search.js?v=b4b4d4bb"></script>
+<script src="assets/search.js?v=984b5c1c"></script>
 <script src="assets/glossary.js?v=871f7617"></script>
-<script src="assets/site.js?v=484e1572"></script>
+<script src="assets/site.js?v=7e70ef53"></script>
 </body></html>

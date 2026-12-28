@@ -55,7 +55,7 @@ themeIcon();themeBtn.onclick=function(){var t=root.getAttribute('data-theme')===
 var prog=document.createElement('div');prog.className='progress';prog.innerHTML='<span></span>';bar.insertAdjacentElement('afterend',prog);
 var pbar=prog.firstChild,topBtn=document.createElement('button');topBtn.type='button';topBtn.className='rd-top';topBtn.setAttribute('aria-label','回到頂端');topBtn.innerHTML=ICON.up;B.appendChild(topBtn);
 topBtn.onclick=function(){window.scrollTo({top:0,behavior:'smooth'});};
-function onScrollUI(){var h=document.documentElement,max=h.scrollHeight-h.clientHeight;pbar.style.width=(max>0?Math.min(100,h.scrollTop/max*100):0)+'%';topBtn.classList.toggle('show',h.scrollTop>900);}
+function onScrollUI(){var h=document.documentElement,max=h.scrollHeight-h.clientHeight;pbar.style.transform='scaleX('+(max>0?Math.min(1,h.scrollTop/max):0)+')';topBtn.classList.toggle('show',h.scrollTop>900);}
 
 /* ---------- 解答按鈕（規則 14.4：預設隱藏，2026/11/14 改；單題與全部同步） ---------- */
 var qs=$$('.q');
